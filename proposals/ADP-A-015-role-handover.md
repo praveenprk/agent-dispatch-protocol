@@ -264,11 +264,11 @@ they have no vectors.
 
 | # | Question | Recommendation (setting and reason) | Maintainer answer | Effect on this draft |
 |---|----------|-------------------------------------|-------------------|----------------------|
-| Q1 | Can the two sessions overlap during a handover? (A) Yes, with fencing, as drafted; (B) no, a mutex (A1) | **(A).** The holder can pass on what its handoff lacks, and the binding id keeps the role exclusive even while both sessions run | OPEN | (B): C4 steps 2 and 3 go, and C6 duty 1 refuses to start a second session in the role |
-| Q2 | Is the holder's reply (step 3) a condition for signing? | **No, a duty but not a condition (A5).** Otherwise a crashed holder leaves the role stuck. A missing reply is reported | OPEN | Yes: step 4 waits for the reply, and S3 becomes "the role stays with the crashed holder" |
-| Q3 | Scope: any role a runtime defines, or only the reviewer? | **Any role.** The rules do not depend on what the role does. The reviewer is the first use | OPEN | Reviewer only: C1 names the role, and `binding.role` becomes the constant `reviewer` |
-| Q4 | Numbering, if ADP-A-012 is accepted too | **Number by order of application (ADP-0 §5.4).** If ADP-A-012 is applied first, this becomes ADP-2 2.2.0 and its rules stay G-12 and G-13. If ADP-A-012 is not accepted, they become G-11 and G-12 | OPEN | None, apart from the numbers |
-| Q5 | Retiring a role with no successor | **Out of scope here.** Every binding in this draft hands the role to a session. A role that ends with no holder needs its own document and rule, and nothing needs it yet. A later proposal can add it | OPEN | In scope: a fifth field or a separate retirement document, one more rule and its vectors |
+| Q1 | Can the two sessions overlap during a handover? (A) Yes, with fencing, as drafted; (B) no, a mutex (A1) | **(A).** The holder can pass on what its handoff lacks, and the binding id keeps the role exclusive even while both sessions run | (A): yes, with fencing, as drafted (2026-11-29, recommended answer). | None. |
+| Q2 | Is the holder's reply (step 3) a condition for signing? | **No, a duty but not a condition (A5).** Otherwise a crashed holder leaves the role stuck. A missing reply is reported | No: a duty, not a condition (A5) (2026-11-29, recommended answer). | None. |
+| Q3 | Scope: any role a runtime defines, or only the reviewer? | **Any role.** The rules do not depend on what the role does. The reviewer is the first use | Any role (2026-11-29, recommended answer). | None. |
+| Q4 | Numbering, if ADP-A-012 is accepted too | **Number by order of application (ADP-0 §5.4).** If ADP-A-012 is applied first, this becomes ADP-2 2.2.0 and its rules stay G-12 and G-13. If ADP-A-012 is not accepted, they become G-11 and G-12 | Number by order of application (ADP-0 §5.4) (2026-11-29, recommended answer). | None. |
+| Q5 | Retiring a role with no successor | **Out of scope here.** Every binding in this draft hands the role to a session. A role that ends with no holder needs its own document and rule, and nothing needs it yet. A later proposal can add it | Out of scope (2026-11-29, recommended answer). | None. |
 
 ---
 
@@ -291,3 +291,4 @@ they have no vectors.
 
 ## Decision
 
+ACCEPTED 2026-11-29 by the maintainer (ADP-0 §5.3). Apply as written, with the answers recorded under the questions for the maintainer.
