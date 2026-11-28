@@ -175,3 +175,4 @@ they stay valid: the keys and types do not change.
 
 ## Decision
 
+ACCEPTED 2026-11-29 by the maintainer (ADP-0 §5.3). Apply as written, with the answers recorded under the questions for the maintainer.
