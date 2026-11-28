@@ -4,10 +4,10 @@
 |--------------|-----------------------------------------|
 | **ID**       | ADP-2                                   |
 | **Title**    | Dispatch Authority                      |
-| **Version**  | 2.0.1                                   |
+| **Version**  | 2.1.0                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
-| **Date**     | 2026-11-17                              |
+| **Date**     | 2026-11-29                              |
 
 ---
 
@@ -233,13 +233,16 @@ A record is not a grant and never appears in a grant chain.
 - **G-10** A grant MUST follow §4: every required field present,
   `expires_at` in UTC, and `adp_grant_version` a SemVer 2.0.0 version
   whose major version the validator implements.
+- **G-11** When a dispatch has a `dispatch.deadline` (ADP-1 §4.2), it
+  MUST NOT be later than the `expires_at` of the grant it lists.
+  Both are compared as instants.
 
 ---
 
 ## 6. Validation and enforcement
 
 - **Validators.** Two pure functions, like ADP-1 §7:
-  - `validate(dispatch, grant_chain)` checks G-1 to G-7 and G-10.
+  - `validate(dispatch, grant_chain)` checks G-1 to G-7, G-10 and G-11.
     `grant_chain` is the grant the dispatch lists and its ancestors.
   - `validate_record(record)` checks G-9 and the record format (§4.3).
 
@@ -248,7 +251,10 @@ A record is not a grant and never appears in a grant chain.
 - **Runtime.** Everything that cannot be seen in the documents is the
   job of the executing system: `AT-VERIFY`, `AT-VCS`, `AT-TOOL`,
   codebase events against their records (G-9), the coverage clause of G-7,
-  G-8, and what the agent actually does on disk. A valid dispatch proves that the orchestrator
+  G-8, the dispatch's `deadline`: the runtime stops the work when it
+  passes and, if the agent has not reported, writes the `BLOCKED` report
+  on the agent's behalf (ADP-1 §5.3), and what the agent actually does
+  on disk. A valid dispatch proves that the orchestrator
   *asked* within its authority. It does not prove that the agent *acted*
   within it.
 
@@ -283,3 +289,6 @@ human's view of the work.
 |            | ADP-A-006, resolves ADP-D-018 to ADP-D-022.     |
 | 2026-11-17 | 2.0.1. §3 note: `SOURCE` is not an ADP-1        |
 |            | keyword. ADP-A-007.                             |
+| 2026-11-29 | 2.1.0. G-11: a dispatch deadline is no later   |
+|            | than the grant's expires_at; the runtime       |
+|            | enforces it (§6). ADP-A-012.                   |

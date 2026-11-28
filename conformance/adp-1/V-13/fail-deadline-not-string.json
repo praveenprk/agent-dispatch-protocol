@@ -1,0 +1,42 @@
+{
+  "adp_conformance": "1",
+  "target": {
+    "doc": "ADP-1",
+    "since": "1.2.0",
+    "kind": "dispatch"
+  },
+  "rules": [
+    "V-13"
+  ],
+  "expect": "fail",
+  "description": "Dispatch whose dispatch.deadline is the number 1764244800 rather than a string, so V-13 rejects it (§4.5).",
+  "input": {
+    "adp_version": "1.2.0",
+    "dispatch": {
+      "agent": "impl-agent",
+      "anchor": [
+        "SPEC-001"
+      ],
+      "deadline": 1764244800
+    },
+    "context": {
+      "read": [
+        {
+          "path": "docs/spec.md"
+        }
+      ]
+    },
+    "work_items": [
+      {
+        "keyword": "PRODUCE",
+        "description": "write module"
+      }
+    ],
+    "exit": [
+      "tests pass"
+    ],
+    "report": [
+      "commit_hash"
+    ]
+  }
+}
