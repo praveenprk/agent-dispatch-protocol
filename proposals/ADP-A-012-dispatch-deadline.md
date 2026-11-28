@@ -210,10 +210,10 @@ No existing vector's verdict changes: no vector uses `deadline` today.
 
 | # | Question | Recommendation (setting and reason) | Maintainer answer | Effect on this draft |
 |---|----------|-------------------------------------|-------------------|----------------------|
-| Q1 | Absolute deadline or relative duration? | **Absolute, RFC 3339 UTC (C1).** It compares directly with `expires_at` (G-11), and a queueing delay cannot stretch it (A1). Same format as `expires_at`, so one parser serves both. | | |
-| Q2 | Who writes the report when the agent never does? | **The runtime, with `report.agent` unchanged and `blocker: deadline` (C3, C5).** Otherwise a stopped agent produces silence, which is the cooperative failure OSTEP ch. 6 describes. The report is still checked by R-01 to R-13. | | |
-| Q3 | Limit other resources too? | **Not now: time only (A5).** A later proposal can add others in a `metadata` namespace if a runtime needs them. | | |
-| Q4 | Which versions? | **ADP-1 1.2.0 and ADP-2 2.1.0 (Minor each).** See Version impact: nothing valid today becomes invalid. | | |
+| Q1 | Absolute deadline or relative duration? | **Absolute, RFC 3339 UTC (C1).** It compares directly with `expires_at` (G-11), and a queueing delay cannot stretch it (A1). Same format as `expires_at`, so one parser serves both. | Absolute, RFC 3339 UTC (C1) (2026-11-29, accepted as written). | None. |
+| Q2 | Who writes the report when the agent never does? | **The runtime, with `report.agent` unchanged and `blocker: deadline` (C3, C5).** Otherwise a stopped agent produces silence, which is the cooperative failure OSTEP ch. 6 describes. The report is still checked by R-01 to R-13. | The runtime, with `report.agent` unchanged and `blocker: deadline` (C3, C5) (2026-11-29, accepted as written). | None. |
+| Q3 | Limit other resources too? | **Not now: time only (A5).** A later proposal can add others in a `metadata` namespace if a runtime needs them. | Not now: time only (A5) (2026-11-29, accepted as written). | None. |
+| Q4 | Which versions? | **ADP-1 1.2.0 and ADP-2 2.1.0 (Minor each).** See Version impact: nothing valid today becomes invalid. | ADP-1 1.2.0 and ADP-2 2.1.0 (Minor each) (2026-11-29, accepted as written). | None. |
 
 ---
 
@@ -236,3 +236,4 @@ application (`schema` CI job, ADP-0 §5.4).
 
 ## Decision
 
+ACCEPTED 2026-11-29 by the maintainer (ADP-0 §5.3). Apply as written, with the answers recorded under the questions for the maintainer.
