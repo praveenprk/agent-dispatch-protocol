@@ -160,7 +160,7 @@ normative text).
 |---|----------|-------------------------------------|-------------------|----------------------|
 | Q1 | Which namespace for the keys? | **`adp` (`x-adp-…`).** It tells readers the names come from the protocol. §3.5 reserves no namespace, so a vendor could already use `x-adp-`. The risk is low, and a reservation would be a normative change for another proposal | `adp` (`x-adp-…`) (2026-11-29, accepted as written). | None. |
 | Q2 | Where does the text go? | **Unnumbered "Timing (Informative)" at the end of §5 (C1).** The started and finished keys are on the report. No renumbering (A4) | Unnumbered "Timing (Informative)" at the end of §5 (C1) (2026-11-29, accepted as written). | None. |
-| Q3 | Should a runtime that stops work at a deadline (ADP-A-012) write `x-adp-finished-at`? | **Not stated here.** ADP-A-012 is not decided. If both are accepted, the application of the later one can add one sentence | Not stated here (2026-11-29, accepted as written). | None. |
+| Q3 | Should a runtime that stops work at a deadline (ADP-A-012) write `x-adp-finished-at`? | **Not stated here.** ADP-A-012 is not decided. If both are accepted, the application of the later one can add one sentence | Not stated here (2026-11-29, accepted as written). The sentence is not added when ADP-A-012 is applied either (maintainer, 2026-11-29). | None. |
 
 ---
 
