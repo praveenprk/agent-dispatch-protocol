@@ -11,7 +11,7 @@ use crate::semver;
 use crate::{Rule, Verdict, Violation};
 
 /// The version of ADP-1 this module implements.
-pub const SPEC_VERSION: &str = "1.1.1";
+pub const SPEC_VERSION: &str = "1.2.0";
 
 /// The minor version of ADP-1 this module implements. Fields unknown at
 /// this minor version are ignored only when an envelope declares a higher
@@ -33,7 +33,9 @@ const DISPATCH_ENVELOPE_FIELDS: &[&str] = &[
     "report",
     "metadata",
 ];
-const DISPATCH_FIELDS: &[&str] = &["agent", "anchor", "model", "tier", "gate", "branch"];
+const DISPATCH_FIELDS: &[&str] = &[
+    "agent", "anchor", "model", "tier", "gate", "branch", "deadline",
+];
 const CONTEXT_FIELDS: &[&str] = &["read", "ignore"];
 const READ_ENTRY_FIELDS: &[&str] = &["path", "sections"];
 const PRODUCE_ENTRY_FIELDS: &[&str] = &["path", "action"];
@@ -91,6 +93,15 @@ pub fn validate_dispatch(envelope: &Value) -> Verdict {
                 Rule::V10,
                 "/dispatch/tier",
                 "dispatch.tier is not 1, 2 or 3",
+            );
+        }
+    }
+    if let Some(deadline) = dispatch.get("deadline") {
+        if !deadline_ok(deadline) {
+            c.push(
+                Rule::V13,
+                "/dispatch/deadline",
+                "dispatch.deadline is not an RFC 3339 date-time in UTC",
             );
         }
     }
@@ -526,6 +537,92 @@ fn is_tier(value: &Value) -> bool {
         .is_some_and(|n| n == 1.0 || n == 2.0 || n == 3.0)
 }
 
+/// `dispatch.deadline` is a string holding an RFC 3339 date-time in UTC
+/// (§4.5). Anything else, including a number, fails V-13.
+fn deadline_ok(value: &Value) -> bool {
+    value.as_str().is_some_and(is_utc_date_time)
+}
+
+/// An RFC 3339 date-time in UTC: `YYYY-MM-DDTHH:MM:SS`, an optional
+/// `.`-fraction of one or more digits, then `Z` and nothing after it
+/// (§4.5). The calendar date is real: month 01–12, day valid for its
+/// month with leap years, hour 00–23, minute 00–59, second 00–60.
+/// Written by hand: the crate adds no dependency, not even a regex one.
+fn is_utc_date_time(s: &str) -> bool {
+    let b = s.as_bytes();
+    if b.len() < 20 {
+        return false;
+    }
+    for (i, c) in [(4, b'-'), (7, b'-'), (10, b'T'), (13, b':'), (16, b':')] {
+        if b[i] != c {
+            return false;
+        }
+    }
+    let (Some(year), Some(month), Some(day), Some(hour), Some(minute), Some(second)) = (
+        digits(&b[0..4]),
+        digits(&b[5..7]),
+        digits(&b[8..10]),
+        digits(&b[11..13]),
+        digits(&b[14..16]),
+        digits(&b[17..19]),
+    ) else {
+        return false;
+    };
+    if !is_month(month) {
+        return false;
+    }
+
+    // Optional fraction: one or more digits, then the closing `Z`.
+    let tail = &b[19..];
+    let tail = if tail.first() == Some(&b'.') {
+        match tail.iter().position(|&c| c == b'Z') {
+            Some(end) if end >= 2 && tail[1..end].iter().all(u8::is_ascii_digit) => &tail[end..],
+            _ => return false,
+        }
+    } else {
+        tail
+    };
+    if tail != b"Z" {
+        return false;
+    }
+
+    day >= 1 && day <= days_in_month(year, month) && hour <= 23 && minute <= 59 && second <= 60
+}
+
+/// The unsigned number written in `digits`, or `None` when a byte is not
+/// an ASCII digit.
+fn digits(b: &[u8]) -> Option<u32> {
+    let mut n = 0u32;
+    for &c in b {
+        if !c.is_ascii_digit() {
+            return None;
+        }
+        n = n * 10 + u32::from(c - b'0');
+    }
+    Some(n)
+}
+
+/// A month is 01 to 12.
+fn is_month(m: u32) -> bool {
+    (1..=12).contains(&m)
+}
+
+/// Days in `month` of `year`, February included.
+fn days_in_month(year: u32, month: u32) -> u32 {
+    match month {
+        1 | 3 | 5 | 7 | 8 | 10 | 12 => 31,
+        4 | 6 | 9 | 11 => 30,
+        2 if is_leap(year) => 29,
+        2 => 28,
+        _ => 0,
+    }
+}
+
+/// A leap year in the proleptic Gregorian calendar.
+fn is_leap(year: u32) -> bool {
+    (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
+}
+
 /// The §3.5 form: `x-{namespace}-{name}`, where `{namespace}` is one or
 /// more lowercase ASCII letters and `{name}` one or more lowercase ASCII
 /// letters, digits or hyphens.
@@ -558,7 +655,7 @@ fn child(at: &str, key: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{child, is_metadata_key, is_tier};
+    use super::{child, deadline_ok, is_metadata_key, is_tier, is_utc_date_time};
     use serde_json::json;
 
     #[test]
@@ -605,6 +702,35 @@ mod tests {
             json!(-1),
         ] {
             assert!(!is_tier(&v), "{v} should not be a tier");
+        }
+    }
+
+    #[test]
+    fn deadline_vector_values() {
+        // The three adp-1 V-13 vectors: pass-deadline-utc,
+        // fail-deadline-not-utc and fail-deadline-not-string.
+        assert!(deadline_ok(&json!("2026-11-27T12:00:00Z")));
+        assert!(!deadline_ok(&json!("2026-11-27T12:00:00+05:30")));
+        assert!(!deadline_ok(&json!(1764244800)));
+    }
+
+    #[test]
+    fn deadline_form() {
+        for s in [
+            "2028-02-29T12:00:00Z",   // leap day
+            "2026-06-30T23:59:60Z",   // leap second
+            "2026-11-27T12:00:00.5Z", // fraction
+        ] {
+            assert!(is_utc_date_time(s), "{s:?} should be a UTC date-time");
+        }
+        for s in [
+            "2026-11-27T12:00:00",    // no Z
+            "2026-11-27t12:00:00Z",   // lowercase t
+            "2026-02-30T12:00:00Z",   // day not in its month
+            "2026-02-28T24:00:00Z",   // hour 24
+            "2026-11-27T12:00:00Z\n", // trailing newline
+        ] {
+            assert!(!is_utc_date_time(s), "{s:?} should not be a UTC date-time");
         }
     }
 
