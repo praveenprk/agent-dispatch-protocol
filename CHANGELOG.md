@@ -26,6 +26,7 @@ repository since its first commit. Newest first.
 
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
+| 1.2.0 | 2026-11-29 | Minor | Optional `dispatch.deadline`, an RFC 3339 date-time in UTC, checked by V-13. Work stopped at the deadline reports `BLOCKED` with `blocker: deadline`. | None; nothing valid becomes invalid. | — | ADP-A-012 | — |
 | 1.1.1 | 2026-11-17 | Patch | `SOURCE` is the `source` field, not a keyword. Field constraints written down (§4.5, §5.5) and checked by new V-13 and R-12. `COMPLETE` requires every exit result `true` (new R-13). Tier selection is informative, lowest tier wins on conflict. Deduplication is SHOULD NOT. | A `COMPLETE` report with a failed exit result is now rejected: report `BLOCKED` instead. Nothing else the published schemas accepted is rejected. | D-001, D-002, D-008, D-010, D-013, D-024, D-025 | ADP-A-007 | #21, #22 |
 | 1.1.0 | 2026-11-16 | Minor | Extensions live in `metadata` on the work item, dispatch and report, with keys `x-{namespace}-{name}`. Unknown fields are rejected at every level for a known minor version, ignored for a higher one. New V-12, R-10, R-11. | Move extension keys into `metadata`. A misspelt field is now rejected. | D-003, D-006, D-007 | ADP-A-005 | #15, #16 |
 | 1.0.2 | 2026-11-16 | Patch | `adp_version` is SemVer 2.0.0; major version 1 checked by new V-11 and R-09. | An envelope with a non-SemVer version, or a major version other than 1, is rejected. | D-004, D-009 | ADP-A-004 | #13, #14 |
@@ -36,6 +37,7 @@ repository since its first commit. Newest first.
 
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
+| 2.1.0 | 2026-11-29 | Minor | New G-11: a dispatch deadline is no later than the grant's `expires_at`, compared as instants. The runtime enforces it. | None. | — | ADP-A-012 | — |
 | 2.0.1 | 2026-11-17 | Patch | §3 note: `SOURCE` is not an ADP-1 keyword. Editorial. | None. | — | ADP-A-007 | #21, #22 |
 | 2.0.0 | 2026-11-17 | Major | Grant id, paths, globs and overlap defined (§4.1, §4.2). Codebase event record and `validate_record` (§4.3, §6). AT-VERIFY and codebase events are never inferred (§3). Every limiting grant field required (G-10). | Grants use `adp_grant_version` 2.x, carry every limiting field, and give `expires_at` in UTC (`Z`). Records are full documents checked by `validate_record`. | D-018, D-019, D-020, D-021, D-022 | ADP-A-006 | #19, #20 |
 | 1.0.0 | 2026-11-16 | — | Initial Draft: approval-rooted, session-bound grants; human signature for creating or deleting a codebase; approval and merge stay human. | — | — | ADP-A-002 | #8, #10, #17 |
