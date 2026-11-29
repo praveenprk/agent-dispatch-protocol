@@ -46,6 +46,7 @@ sh scripts/ci/check-schema-gate "$BASE" HEAD
 sh scripts/ci/test python
 python scripts/ci/check_defects.py "$BASE"
 cd impl/rust && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked && cargo doc --locked --no-deps
+cargo +1.85.0 test --locked   # MSRV (ADP-A-008 C2.1(e)); needs rustup toolchain install 1.85.0
 ```
 
 ## Who merges
