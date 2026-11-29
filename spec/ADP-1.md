@@ -4,10 +4,10 @@
 |--------------|-----------------------------------------|
 | **ID**       | ADP-1                                   |
 | **Title**    | Agent Dispatch Protocol                 |
-| **Version**  | 1.1.1                                   |
+| **Version**  | 1.2.0                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
-| **Date**     | 2026-11-17                              |
+| **Date**     | 2026-11-29                              |
 
 ---
 
@@ -172,6 +172,7 @@ dispatch:
   tier: integer          # compression tier (1, 2, 3)
   gate: string           # gate identifier
   branch: string         # version control branch
+  deadline: string       # RFC 3339 date-time in UTC (§5.3)
 
 context:
   ignore: [string]       # isolation patterns
@@ -223,6 +224,7 @@ Each constraint is checked by exactly one rule (§7.1).
 | `dispatch.anchor[]`            | Non-empty string                             | V-13 |
 | `dispatch.model`, `dispatch.gate`, `dispatch.branch` | String                 | V-13 |
 | `dispatch.tier`                | 1, 2 or 3                                    | V-10 |
+| `dispatch.deadline`            | RFC 3339 date-time in UTC, ending in `Z`     | V-13 |
 | `context.read`                 | Non-empty array                              | V-04 |
 | `context.read[]`               | `path` present, a non-empty string; `sections`, if present, an array of strings | V-13 |
 | `context.ignore`               | Array of strings                             | V-13 |
@@ -292,6 +294,12 @@ Three values. Fixed.
 | `SURFACE`  | Agent found something requiring orchestrator |
 |            | judgment. `items` MUST include at least one  |
 |            | entry with key `finding`.                    |
+
+When work stops because the dispatch's `deadline` (§4.2) has passed,
+the report status is `BLOCKED` and its `blocker` item has the value
+`deadline`. The report MAY be written by the runtime that stopped
+the work (ADP-2 §6). Validators do not check this paragraph: a
+report validator does not see the dispatch.
 
 ### 5.4 Chaining Constraint
 
@@ -531,3 +539,7 @@ If 2.0.0 is ever needed, the original design was wrong.
 |            | SHOULD NOT (§8). ADP-A-007, resolves ADP-D-001, |
 |            | ADP-D-002, ADP-D-008, ADP-D-010, ADP-D-013,    |
 |            | ADP-D-024 and ADP-D-025.                       |
+| 2026-11-29 | 1.2.0. Optional dispatch.deadline (§4.2), UTC, |
+|            | checked by V-13 (§4.5); work stopped at its    |
+|            | deadline reports BLOCKED with blocker:         |
+|            | deadline (§5.3). ADP-A-012.                    |

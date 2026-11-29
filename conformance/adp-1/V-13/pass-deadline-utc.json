@@ -1,0 +1,42 @@
+{
+  "adp_conformance": "1",
+  "target": {
+    "doc": "ADP-1",
+    "since": "1.2.0",
+    "kind": "dispatch"
+  },
+  "rules": [
+    "V-13"
+  ],
+  "expect": "pass",
+  "description": "Dispatch whose optional dispatch.deadline is an RFC 3339 date-time in UTC ending in Z (§4.2, §4.5), so V-13 accepts it.",
+  "input": {
+    "adp_version": "1.2.0",
+    "dispatch": {
+      "agent": "impl-agent",
+      "anchor": [
+        "SPEC-001"
+      ],
+      "deadline": "2026-11-27T12:00:00Z"
+    },
+    "context": {
+      "read": [
+        {
+          "path": "docs/spec.md"
+        }
+      ]
+    },
+    "work_items": [
+      {
+        "keyword": "PRODUCE",
+        "description": "write module"
+      }
+    ],
+    "exit": [
+      "tests pass"
+    ],
+    "report": [
+      "commit_hash"
+    ]
+  }
+}

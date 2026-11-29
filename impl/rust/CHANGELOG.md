@@ -7,6 +7,14 @@ crate follows Semantic Versioning on its own line (ADP-A-008 C2.1).
 Each release names the spec versions it implements. The specs have their
 own history in the root `CHANGELOG.md`.
 
+## [Unreleased]
+
+**Implements:** ADP-1 1.2.0
+
+### Added
+
+- `dispatch.deadline` is checked under V-13 (ADP-A-012).
+
 ## [0.1.0] - 2026-11-28
 
 **Implements:** ADP-1 1.1.1

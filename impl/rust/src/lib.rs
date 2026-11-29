@@ -7,7 +7,7 @@
 //!
 //! ```
 //! let envelope = serde_json::json!({
-//!     "adp_version": "1.1.1",
+//!     "adp_version": "1.2.0",
 //!     "dispatch": { "agent": "fixer", "anchor": ["CHG-4821"] },
 //!     "context": { "read": [{ "path": "src/fees/interest.rs" }] },
 //!     "produce": [{ "action": "create" }],

@@ -43,6 +43,12 @@
         "branch": {
           "type": "string",
           "description": "Version control branch"
+        },
+        "deadline": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?Z(?![\\s\\S])",
+          "description": "RFC 3339 date-time in UTC, ending in Z (ADP-1 §4.2; V-13)"
         }
       }
     },
@@ -167,7 +173,7 @@
       "$comment": "V-09: unknown fields are rejected when the minor version is one this schema implements (ADP-1 §7.3). Update the if-pattern above when a minor version is added.",
       "propertyNames": { "enum": ["adp_version", "dispatch", "context", "produce", "work_items", "exit", "report", "metadata"] },
       "properties": {
-        "dispatch": { "propertyNames": { "enum": ["agent", "anchor", "model", "tier", "gate", "branch"] } },
+        "dispatch": { "propertyNames": { "enum": ["agent", "anchor", "model", "tier", "gate", "branch", "deadline"] } },
         "context": {
           "propertyNames": { "enum": ["read", "ignore"] },
           "properties": { "read": { "items": { "propertyNames": { "enum": ["path", "sections"] } } } }
