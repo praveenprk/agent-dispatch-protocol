@@ -1,0 +1,170 @@
+# ADP-A-016: Security Considerations for ADP-1 and ADP-2
+
+| Field       | Value                                  |
+|-------------|----------------------------------------|
+| **ID**      | ADP-A-016                              |
+| **Target**  | ADP-1 (new §12); ADP-2 (new §8)        |
+| **Resolves**| No defect                              |
+| **Bump**    | ADP-1 Patch; ADP-2 Patch               |
+| **Author**  | Contributor (agent-drafted, ADP-0 §8)  |
+| **Drafted** | 2026-11-30                             |
+
+---
+
+## Outcome and impact
+
+**In one line:** add a Security Considerations section to each protocol
+specification, describing threats, existing limits, runtime responsibilities,
+and sensitive information without changing protocol behavior.
+
+| Area | Effect when applied |
+|------|---------------------|
+| ADP-1 (new §12) | Documents risks from forged, replayed, or over-broad dispatches and reports; protocol and runtime boundaries; privacy considerations |
+| ADP-2 (new §8) | Documents risks from forged, replayed, or over-broad grants and dispatches; grant invariants and runtime responsibilities |
+| Version impact | ADP-1 patch; ADP-2 patch. No schema, validation, or envelope changes |
+| Conformance | None; no vector or verdict changes |
+
+---
+
+## Anchor
+
+The audit reports `seccons` HIGH because neither specification has a
+Security Considerations section. RFC 3552 §5 calls for discussion of
+threats in scope, relevant attacks, and what the protocol does and does
+not protect.
+
+---
+
+## Change
+
+### C1: ADP-1, new §12 Security Considerations
+
+Add after §11:
+
+> ## 12. Security Considerations
+>
+> ADP structures dispatch and report envelopes; it does not authenticate
+> their sender or protect their delivery. An attacker able to forge or
+> alter a dispatch may substitute instructions, references, paths, or
+> completion conditions. ADP-1 validation (§7) checks envelope structure
+> and declared constraints, not origin or integrity. A replayed dispatch
+> can cause work to be repeated: ADP-1 defines no nonce or replay cache.
+> An optional `dispatch.deadline` (§4.2) lets a runtime stop work after
+> that instant (§5.3), but does not prevent replay before the deadline.
+> An over-broad dispatch can request excessive or unintended work;
+> validation checks the listed constraints (§4.5, §7.1), but does not
+> determine whether the requested work is appropriate or authorized.
+>
+> Reports may likewise be forged, altered, or replayed. Their validation
+> (§7.2) checks format and status-dependent requirements, not the identity
+> of the reporting agent or whether reported work occurred. A valid
+> envelope is not proof of execution.
+>
+> ADP-1 is transport-agnostic (§2, §4, §10). It does not provide transport
+> security, sender authentication, signatures, key management, or secret
+> storage. Deployments must supply any needed confidentiality, integrity,
+> authentication, authorization, and replay defenses in their transport
+> and runtime. ADP-1 does not define how secrets are conveyed or protected.
+>
+> Dispatches can carry sensitive information in descriptions and
+> references (`work_items[].description`, `dispatch.anchor`), paths and
+> resources (`context.read`, `produce`), and metadata (§3.5, §4).
+> Reports can carry sensitive findings, blocker details, artifact
+> references, and metadata (`items`, `report.anchor`, §5). Implementations
+> and operators should limit access, retention, and disclosure of
+> envelopes and reports according to their contents.
+
+### C2: ADP-2, new §8 Security Considerations
+
+Add after §7:
+
+> ## 8. Security Considerations
+>
+> ADP-2 limits dispatch authority through a grant chain, but a forged or
+> altered dispatch or grant can misstate the requested action or authority
+> if its origin and integrity are not established outside the validator.
+> `validate` checks the dispatch against the supplied grant chain; it
+> does not authenticate how those documents were obtained (§6). A replayed
+> dispatch can repeat authorized work; grants end at `expires_at` or
+> session end and are never renewed (G-8), and G-11 requires a dispatch
+> deadline, when present, not to exceed the grant expiry. Those limits do
+> not themselves prevent replay during the authorization window.
+>
+> An over-broad grant could authorize more than intended. G-2 limits
+> grantable types; G-3 limits a dispatch to those types; G-4 limits read
+> and write paths; G-5 requires delegation to narrow authority; G-6 limits
+> grant-chain depth; G-7 protects guardrails and excludes overlapping
+> protected write scope; G-10 requires limiting fields; and G-11 bounds
+> a dispatch deadline by grant expiry. These checks constrain documents,
+> but do not prove that a grant was approved by an authorized human or
+> that a runtime enforces the checks. Signature fields are checked for
+> presence and non-emptiness; signatures are verified only when the
+> caller supplies a key (§6). A valid dispatch proves only that the
+> orchestrator asked within the authority represented by the supplied
+> documents, not that the agent acted within it (§6).
+>
+> ADP-2 does not provide transport security, signing algorithms, key
+> distribution or protection, or secret storage. Deployments must secure
+> grant, record, dispatch, and report delivery and storage, verify
+> signatures against trusted keys where required, and enforce runtime
+> duties (§6), including expiry, deadlines, protected paths, and actual
+> effects. A validator alone is not an authorization enforcement
+> boundary.
+>
+> Grants and records expose session and issuer identities, approval
+> references, codebase boundaries, paths, tools, protected locations,
+> event classes, and signer identities (§4). Dispatches and reports can
+> also carry sensitive work descriptions, paths, findings, and artifact
+> references (ADP-1 §§4–5). Operators should restrict access to and
+> retention of these documents according to their contents.
+
+### C3: headers and Revision Logs
+
+On application, increment ADP-1 from 1.2.1 to 1.2.2 and ADP-2 from
+2.1.0 to 2.1.1. Set each document date to the application date. Add a
+Revision Log entry identifying this proposal and the new section.
+
+---
+
+## Version impact
+
+| Document | Bump | Reason |
+|----------|------|--------|
+| ADP-1 | Patch (1.2.2) | Security explanation only; no validation or envelope change |
+| ADP-2 | Patch (2.1.1) | Security explanation only; no grant or authority rule change |
+
+The patch classification follows ADP-1 §9 and ADP-0 §7: no normative
+behavior changes.
+
+---
+
+## Conformance impact
+
+| Document | Vectors added or changed | Verdicts changed |
+|----------|--------------------------|------------------|
+| ADP-1 | None | None |
+| ADP-2 | None | None |
+
+---
+
+## Alternatives
+
+| # | Option | Why not |
+|---|--------|---------|
+| A1 | Amend validation rules to add authentication, signatures, or replay detection | These would change protocol behavior and require separate contracts, version-impact analysis, and conformance vectors. This proposal is limited to documenting the existing boundary |
+| A2 | Add security guidance to ADP-1 only | ADP-2 defines grant authority and runtime enforcement responsibilities, which need their own threat and privacy discussion |
+
+---
+
+## Application (if ACCEPTED), per ADP-0 §5.4
+
+1. **SPEC:** add the sections and revision-log entries per C1–C3.
+2. **CONFORMANCE:** none.
+3. **SCHEMA:** none.
+4. **IMPLEMENTATION:** none.
+5. **INFORMATIVE:** add release-history entries for the two patch versions.
+6. **REGISTER:** none.
+
+---
+
+## Decision
