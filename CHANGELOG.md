@@ -26,6 +26,7 @@ repository since its first commit. Newest first.
 
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
+| 1.2.1 | 2026-11-29 | Patch | Informative timing note: response time and turnaround, with keys `x-adp-issued-at`, `x-adp-started-at` and `x-adp-finished-at`. | None. | — | ADP-A-013 | — |
 | 1.2.0 | 2026-11-29 | Minor | Optional `dispatch.deadline`, an RFC 3339 date-time in UTC, checked by V-13. Work stopped at the deadline reports `BLOCKED` with `blocker: deadline`. | None; nothing valid becomes invalid. | — | ADP-A-012 | — |
 | 1.1.1 | 2026-11-17 | Patch | `SOURCE` is the `source` field, not a keyword. Field constraints written down (§4.5, §5.5) and checked by new V-13 and R-12. `COMPLETE` requires every exit result `true` (new R-13). Tier selection is informative, lowest tier wins on conflict. Deduplication is SHOULD NOT. | A `COMPLETE` report with a failed exit result is now rejected: report `BLOCKED` instead. Nothing else the published schemas accepted is rejected. | D-001, D-002, D-008, D-010, D-013, D-024, D-025 | ADP-A-007 | #21, #22 |
 | 1.1.0 | 2026-11-16 | Minor | Extensions live in `metadata` on the work item, dispatch and report, with keys `x-{namespace}-{name}`. Unknown fields are rejected at every level for a known minor version, ignored for a higher one. New V-12, R-10, R-11. | Move extension keys into `metadata`. A misspelt field is now rejected. | D-003, D-006, D-007 | ADP-A-005 | #15, #16 |

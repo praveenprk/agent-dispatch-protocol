@@ -4,7 +4,7 @@
 |--------------|-----------------------------------------|
 | **ID**       | ADP-1                                   |
 | **Title**    | Agent Dispatch Protocol                 |
-| **Version**  | 1.2.0                                   |
+| **Version**  | 1.2.1                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
 | **Date**     | 2026-11-29                              |
@@ -333,6 +333,34 @@ Each constraint is checked by exactly one rule (§7.2).
 
 Status-dependent rules are R-07, R-08 and R-13 (§5.3).
 
+### Timing (Informative)
+
+Two measures describe how a dispatch was served:
+
+| Measure       | Computed as                     |
+|---------------|---------------------------------|
+| Response time | started at − issued at          |
+| Turnaround    | finished at − issued at         |
+
+ADP does not require timing data. Where an orchestrator or runtime
+records it, these `metadata` keys (§3.5) give every implementation the
+same names:
+
+| Key                 | Envelope | Written by   | Instant                              |
+|---------------------|----------|--------------|--------------------------------------|
+| `x-adp-issued-at`   | dispatch | orchestrator | the dispatch was issued              |
+| `x-adp-started-at`  | report   | runtime      | the agent started work               |
+| `x-adp-finished-at` | report   | runtime      | the report was written               |
+
+Each value is an RFC 3339 date-time in UTC, ending in `Z`, the format
+of ADP-2's `expires_at`. Validators ignore these keys like any other
+`metadata` entry (§3.5). They do not check that the keys are present,
+that the values have this format, or that the instants are in order.
+
+A dispatch does not carry an expected length for the work. A length
+written before the work runs is an estimate, and a field would present
+it as a measurement.
+
 ---
 
 ## 6. Compression Tiers
@@ -543,3 +571,6 @@ If 2.0.0 is ever needed, the original design was wrong.
 |            | checked by V-13 (§4.5); work stopped at its    |
 |            | deadline reports BLOCKED with blocker:         |
 |            | deadline (§5.3). ADP-A-012.                    |
+| 2026-11-29 | 1.2.1. Timing (Informative) at the end of §5: |
+|            | response time, turnaround and three suggested |
+|            | metadata keys. ADP-A-013.                     |
