@@ -17,16 +17,16 @@ adp_version: "1.0.0"
 
 dispatch:
   agent: "impl-agent"
-  anchor: ["SPEC-027"]
+  anchor: ["SPEC-001"]
 
 context:
   read:
-    - path: "docs/specs/SPEC-027.md"
+    - path: "docs/specs/SPEC-001.md"
       sections: ["§5"]
 
 work_items:
   - keyword: "BIND"
-    description: "choose append-only superseding edge"
+    description: "choose the refund record structure"
 
 exit:
   - "invariant test passes"
