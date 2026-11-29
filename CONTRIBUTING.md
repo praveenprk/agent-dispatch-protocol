@@ -37,10 +37,15 @@ The same scripts CI runs (`.github/workflows/adp.yml`):
 
 ```sh
 python -m pip install jsonschema==4.26.0 pyyaml==6.0.3
+BASE=$(git merge-base origin/main HEAD)
 sh scripts/hooks/test
+sh scripts/ci/check-commits "$BASE" HEAD
 python scripts/ci/check_schema.py
 python scripts/ci/check_conformance.py
-cd impl/rust && cargo test --locked
+sh scripts/ci/check-schema-gate "$BASE" HEAD
+sh scripts/ci/test python
+python scripts/ci/check_defects.py "$BASE"
+cd impl/rust && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked && cargo doc --locked --no-deps
 ```
 
 ## Who merges
