@@ -16,7 +16,7 @@ context:
       sections: ["§4", "§6", "§7", "§9"]
     - path: "docs/rfcs/RFC-001.md"
     - path: "docs/ARCHITECTURE.md"
-      sections: ["Principle 1", "Principle 2", "Principle 2I", "G2", "G6"]
+      sections: ["Principle 1", "Principle 2", "Principle 3", "G2", "G6"]
     - path: "docs/design/storage-layer.md"
       sections: ["§4", "§5", "§6"]
     - path: "docs/design/payments-gateway.md"
