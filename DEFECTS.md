@@ -542,3 +542,21 @@ Severity    : HIGH
 Status      : RESOLVED
 Resolved by : ADP-A-007, 5c59a8c
 Notes       : Internal contradiction in normative text.
+
+### ADP-D-026
+Artifact    : Normative — spec/ADP-2.md §6
+Says        : §6 Validators: "Two pure functions, like ADP-1 §7:".
+Does        : §6 names three validator functions: validate (G-1 to
+              G-7, G-10 and G-11), validate_record (G-9) and
+              validate_binding (G-12, G-13). The count is stale.
+Evidence    : At 98c8e8ae1121994589d06210882da7e330c40e45:
+              `grep -n "Two pure functions" spec/ADP-2.md`
+              → line 310; `grep -cE '^ +- `validate' spec/ADP-2.md`
+              → 3
+Severity    : HIGH
+Status      : OPEN
+Resolved by : —
+Notes       : Internal inconsistency in normative text (ADP-0 §4.4).
+              ADP-A-015 C6 adds the third function and changes no
+              other §6 sentence, so applying the proposal as
+              written leaves the count at two.
