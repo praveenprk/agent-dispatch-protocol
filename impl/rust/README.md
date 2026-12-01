@@ -19,9 +19,10 @@ another serialization parses it into the JSON data model first.
 
 ## What it claims
 
-| Crate | ADP-1 | ADP-2 |
-|-------|-------|-------|
-| 0.1.0 | 1.1.1 | —     |
+| Crate      | ADP-1 | ADP-2 |
+|------------|-------|-------|
+| Unreleased | 1.2.0 | —     |
+| 0.1.0      | 1.1.1 | —     |
 
 For each claimed document, the crate gives every conformance vector in
 `conformance/` its expected verdict and, on a `fail` vector, exactly
