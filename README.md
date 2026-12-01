@@ -81,7 +81,7 @@ The repository layout is defined in [ADP-0 §9](spec/ADP-0.md#9-repository-layou
 
 Pre-release. Every document is a Draft. Schemas published.
 
-The reference implementation, crate `adp` 0.1.0, claims ADP-1 1.1.1: it
+The reference implementation, crate `adp` 0.1.0, claims ADP-1 1.2.0: it
 passes every ADP-1 conformance vector with the exact rule. ADP-2 follows
 in crate 0.2.0.
 
