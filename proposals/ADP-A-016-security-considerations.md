@@ -106,7 +106,19 @@ Add after §6 and before "Recommended span for R2 classes (Informative)":
 >
 > Codebase events (§2.1) require a human-signed record whose span is
 > limited by blast radius (G-9); the record's `span` bounds how long an
-> approval lasts. `validate_record` (§6), not `validate`, checks G-9.
+> approval lasts. `validate_record` (§6), not `validate`, checks G-9;
+> `validate_binding` (§6) checks G-12 and G-13.
+>
+> A role binding (§4.4) gives one session a role. A forged binding, or a
+> message from a session claiming the role, must not change its holder:
+> §4.4 says a session message is not a binding, and §6 runtime duty 3
+> changes the current binding only after verifying its signature against
+> the key of a human authorised to bind that role. G-12 checks a binding's
+> format and that a signature is present, not that it is valid; G-13
+> prevents a binding from forking the chain. Stale or replayed role acts
+> from a superseded session are refused by binding-id fencing (§6 runtime
+> duties 1 and 2). The current binding and the list of authorised humans
+> and their keys must be stored where G-7 protects them (§6 runtime duty 4).
 >
 > ADP-2 does not provide transport security, signing algorithms, key
 > distribution or protection, or secret storage. Deployments must secure
