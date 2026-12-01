@@ -4,10 +4,10 @@
 |--------------|-----------------------------------------|
 | **ID**       | ADP-1                                   |
 | **Title**    | Agent Dispatch Protocol                 |
-| **Version**  | 1.2.2                                   |
+| **Version**  | 1.2.3                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
-| **Date**     | 2026-11-30                              |
+| **Date**     | 2026-12-02                              |
 
 ---
 
@@ -537,10 +537,47 @@ If 2.0.0 is ever needed, the original design was wrong.
 
 ---
 
+## 12. Security Considerations
+
+ADP structures dispatch and report envelopes; it does not authenticate
+their sender or protect their delivery. An attacker able to forge or
+alter a dispatch may substitute instructions, references, paths, or
+completion conditions. ADP-1 validation (§7) checks envelope structure
+and declared constraints, not origin or integrity. A replayed dispatch
+can cause work to be repeated: ADP-1 defines no nonce or replay cache.
+An optional `dispatch.deadline` (§4.2) lets a runtime stop work after
+that instant (§5.3), but does not prevent replay before the deadline.
+An over-broad dispatch can request excessive or unintended work;
+validation checks the listed constraints (§4.5, §7.1), but does not
+determine whether the requested work is appropriate or authorized.
+
+Reports may likewise be forged, altered, or replayed. Their validation
+(§7.2) checks format and status-dependent requirements, not the identity
+of the reporting agent or whether reported work occurred. A valid
+envelope is not proof of execution.
+
+ADP-1 is transport-agnostic (§2, §4, §10). It does not provide transport
+security, sender authentication, signatures, key management, or secret
+storage. Deployments must supply any needed confidentiality, integrity,
+authentication, authorization, and replay defenses in their transport
+and runtime. ADP-1 does not define how secrets are conveyed or protected.
+
+Dispatches can carry sensitive information in descriptions and
+references (`work_items[].description`, `dispatch.anchor`), paths and
+resources (`context.read`, `produce`), and metadata (§3.5, §4).
+Reports can carry sensitive findings, blocker details, artifact
+references, and metadata (`items`, `report.anchor`, §5). Implementations
+and operators should limit access, retention, and disclosure of
+envelopes and reports.
+
+---
+
 ## Revision Log
 
 | Date       | Change                                         |
 |------------|-------------------------------------------------|
+| 2026-12-02 | 1.2.3. §12 Security Considerations added.       |
+|            | Editorial. ADP-A-016.                           |
 | 2026-11-30 | 1.2.2. §3.5 example uses neutral names. Editorial. ADP-A-014. |
 | 2026-06-26 | Initial specification. Keywords frozen. Four    |
 |            | open questions closed: extensibility (freeze +  |
