@@ -186,3 +186,5 @@ behavior changes.
 ---
 
 ## Decision
+
+ACCEPTED 2026-12-02 by the maintainer (ADP-0 §5.3). Apply as written.
