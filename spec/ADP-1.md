@@ -4,10 +4,10 @@
 |--------------|-----------------------------------------|
 | **ID**       | ADP-1                                   |
 | **Title**    | Agent Dispatch Protocol                 |
-| **Version**  | 1.2.1                                   |
+| **Version**  | 1.2.2                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
-| **Date**     | 2026-11-29                              |
+| **Date**     | 2026-11-30                              |
 
 ---
 
@@ -129,10 +129,10 @@ digits, or hyphens. Values are not constrained.
 ```yaml
 work_items:
   - keyword: "BIND"
-    description: "choose superseding structure"
-    source: "SPEC-027 §5"
+    description: "choose the refund record structure"
+    source: "SPEC-001 §5"
     metadata:
-      x-contextos-seam: 4
+      x-example-seam: 4
 ```
 
 Validators MUST ignore every `metadata` entry whose key has this
@@ -541,6 +541,7 @@ If 2.0.0 is ever needed, the original design was wrong.
 
 | Date       | Change                                         |
 |------------|-------------------------------------------------|
+| 2026-11-30 | 1.2.2. §3.5 example uses neutral names. Editorial. ADP-A-014. |
 | 2026-06-26 | Initial specification. Keywords frozen. Four    |
 |            | open questions closed: extensibility (freeze +  |
 |            | namespace), negotiation (not in v1), chaining   |

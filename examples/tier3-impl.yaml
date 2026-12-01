@@ -5,37 +5,37 @@ dispatch:
   model: "sonnet"
   tier: 3
   anchor:
-    - "SPEC-027"
-    - "V-027-02"
+    - "SPEC-001"
+    - "V-001-02"
   gate: "CODE"
-  branch: "rfc/RFC-027-destructive-operation-governance"
+  branch: "rfc/RFC-001-refund-flow"
 
 context:
   read:
-    - path: "docs/specs/SPEC-027.md"
-      sections: ["§5 INV-027-16"]
-    - path: "docs/design/destructive-op-governance-contract.md"
+    - path: "docs/specs/SPEC-001.md"
+      sections: ["§5 INV-001-16"]
+    - path: "docs/design/refund-flow-contract.md"
       sections: ["Seam 4"]
-    - path: "tests/spec/test_spec_027.py"
+    - path: "tests/spec/test_spec_001.py"
   ignore:
     - "docs/rfcs/*"
     - "docs/VIOLATIONS.md"
 
 produce:
-  - path: "contextos/approve.py"
+  - path: "src/refund.py"
     action: "modify"
 
 work_items:
   - keyword: "PRODUCE"
-    description: "replace VIOLATES edge deletion with OVERRIDES edge creation per DESIGN Seam 4 shape"
+    description: "update the orders service to record a refund decision that replaces an earlier decision"
 
 exit:
-  - "test_spec_027::test_inv_027_16 passes"
-  - "no other test regresses"
-  - "VIOLATES edge preserved post-approval"
-  - "VIOLATIONS.md updated V-027-02 RESOLVED in same commit"
+  - "the refund decision test passes"
+  - "no other refund-flow test regresses"
+  - "the orders service retains the earlier refund decision after recording its replacement"
+  - "the orders service records the completed refund in the same change"
 
 report:
   - "commit_hash"
   - "test_result"
-  - "confirm_violates_edge_persists"
+  - "confirm_refund_decision_persists"
