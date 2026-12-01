@@ -4,10 +4,10 @@
 |--------------|-----------------------------------------|
 | **ID**       | ADP-2                                   |
 | **Title**    | Dispatch Authority                      |
-| **Version**  | 2.1.0                                   |
+| **Version**  | 2.2.0                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
-| **Date**     | 2026-11-29                              |
+| **Date**     | 2026-12-01                              |
 
 ---
 
@@ -31,6 +31,11 @@ capitals, as shown here.
   authorises a set of automation types over a scope for one session.
 - **Human-signed record:** a record of an act by a named human, carrying a
   signature that can be checked against that human's key.
+- **Role:** a named function in which only one session may act at a
+  time, such as the reviewer whose verdicts a merge gate trusts.
+- **Role act:** an act that the runtime accepts only from the holder
+  of a role. Which acts these are is set by the runtime that defines
+  the role.
 
 ---
 
@@ -49,7 +54,8 @@ capitals, as shown here.
 
 The following are **not** automation types. No grant and no human-signed
 record confers them on an agent: a ruling, approving an RFC or SPEC,
-merging to a codebase's default branch, and issuing or changing a grant.
+merging to a codebase's default branch, issuing or changing a grant,
+and signing a role binding (§4.4).
 
 ### 2.1 Codebase events and blast radius
 
@@ -185,7 +191,58 @@ record:
 Every field is REQUIRED except `max_events`, and except the three
 `boundary` lists, of which at least one is present.
 `adp_record_version` follows the rule for `adp_grant_version` (§4).
-A record is not a grant and never appears in a grant chain.
+A record is not a grant and never appears in a grant chain. Neither
+is a role binding (§4.4).
+
+### 4.4 Role binding
+
+```yaml
+adp_binding_version: "2.2.0"
+binding:
+  id: string              # unique, never reused
+  role: string            # the role this binds
+  session: string         # the one session that holds the role
+  supersedes: string      # id of the binding this ends; see below
+  handoff: string         # optional: the handoff the session read
+  signed_by: string       # a human
+  signature: string
+```
+
+Every field is REQUIRED except `handoff` and `supersedes`.
+`supersedes` is absent only on the first binding of a role.
+`adp_binding_version` follows the rule for `adp_grant_version` (§4).
+
+A binding gives its session the role from the moment it is signed
+until a binding that supersedes it is signed. For each role, the
+bindings form one chain through `supersedes`, and the **current**
+binding is the last one in that chain. A binding confers no
+automation type. The session still needs a grant for everything it
+does (G-3).
+
+A message from a session, whatever it says, is `AT-REPORT` (§3). It
+is not a binding, and it is not evidence that a binding exists or
+was approved.
+
+**Handover (Informative).** The usual order is:
+
+1. The holder writes a handoff: the state another session needs in
+   order to continue in the role.
+2. The new session reads the handoff, then sends the holder a
+   handshake naming its own session id and the handoff it read.
+3. The holder replies with anything newer than the handoff, and
+   starts no new role act.
+4. A human signs a binding with `session` set to the new session and
+   `supersedes` set to the holder's binding. If step 3 produced no
+   reply, the human may sign anyway. The new session then reports
+   that no reply came, so anything newer than the handoff is known to
+   be missing.
+5. The new session performs role acts. The old session's role acts
+   are refused from step 4 (§6).
+
+The two sessions may run side by side from step 2 to step 4, so that
+the holder can pass on what its handoff does not contain. Only one of
+them holds the role at any moment: the new session holds it from
+step 4, and before step 4 its role acts are refused.
 
 ---
 
@@ -236,6 +293,15 @@ A record is not a grant and never appears in a grant chain.
 - **G-11** When a dispatch has a `dispatch.deadline` (ADP-1 §4.2), it
   MUST NOT be later than the `expires_at` of the grant it lists.
   Both are compared as instants.
+- **G-12** A role binding MUST follow §4.4: every required field
+  present and a non-empty string, `session` exactly one session, and
+  `adp_binding_version` a SemVer
+  2.0.0 version whose major version the validator implements.
+- **G-13** When a current binding for the same role is given, the new
+  binding's `supersedes` MUST equal that binding's `id`. When none is
+  given, `supersedes` MUST be absent. A binding whose `supersedes`
+  names any binding other than the current one is invalid: it would
+  fork the chain.
 
 ---
 
@@ -245,6 +311,8 @@ A record is not a grant and never appears in a grant chain.
   - `validate(dispatch, grant_chain)` checks G-1 to G-7, G-10 and G-11.
     `grant_chain` is the grant the dispatch lists and its ancestors.
   - `validate_record(record)` checks G-9 and the record format (§4.3).
+  - `validate_binding(binding, current)` checks G-12 and G-13.
+    `current` is the current binding for `binding.role`, or none.
 
   Each checks that signature fields are present and non-empty. A
   signature is verified only when the caller supplies the key.
@@ -257,6 +325,21 @@ A record is not a grant and never appears in a grant chain.
   on disk. A valid dispatch proves that the orchestrator
   *asked* within its authority. It does not prove that the agent *acted*
   within it.
+
+  For a role (§4.4), the runtime:
+
+  1. accepts a role act only from the session of the current binding;
+  2. requires every role act to carry the id of the binding it is made
+     under, and refuses the act when that id is not the current
+     binding's id, even if it comes from the right session;
+  3. changes the current binding only by recording a binding that
+     passes `validate_binding` and whose signature it has verified
+     against the key of a human authorised to bind that role. A
+     present signature is not enough (G-12 checks only presence, as
+     the validators do for every signature). It never changes the
+     current binding because of a message from a session;
+  4. stores the current binding, and the list of humans authorised to
+     bind each role with their keys, where G-7 protects them.
 
 ---
 
@@ -292,3 +375,6 @@ human's view of the work.
 | 2026-11-29 | 2.1.0. G-11: a dispatch deadline is no later   |
 |            | than the grant's expires_at; the runtime       |
 |            | enforces it (§6). ADP-A-012.                   |
+| 2026-12-01 | 2.2.0. Role binding (§4.4), G-12, G-13,           |
+|            | validate_binding and runtime duties for roles     |
+|            | (§6). ADP-A-015.                                  |
