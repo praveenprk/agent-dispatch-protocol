@@ -1,0 +1,27 @@
+{
+  "adp_conformance": "1",
+  "target": {
+    "doc": "ADP-2",
+    "since": "2.2.0",
+    "kind": "binding"
+  },
+  "rules": [
+    "G-12",
+    "G-13"
+  ],
+  "expect": "pass",
+  "description": "First binding of the reviewer role: every required field present and non-empty, one session, and no supersedes because no binding is current (G-12, G-13).",
+  "input": {
+    "binding": {
+      "adp_binding_version": "2.2.0",
+      "binding": {
+        "id": "b-1",
+        "role": "reviewer",
+        "session": "s-1",
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    },
+    "current": null
+  }
+}

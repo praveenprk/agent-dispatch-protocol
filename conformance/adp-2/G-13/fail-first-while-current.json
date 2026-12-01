@@ -1,0 +1,35 @@
+{
+  "adp_conformance": "1",
+  "target": {
+    "doc": "ADP-2",
+    "since": "2.2.0",
+    "kind": "binding"
+  },
+  "rules": [
+    "G-13"
+  ],
+  "expect": "fail",
+  "description": "Binding without supersedes while b-1 is the current binding, where G-13 requires supersedes to equal the current binding's id (G-13).",
+  "input": {
+    "binding": {
+      "adp_binding_version": "2.2.0",
+      "binding": {
+        "id": "b-2",
+        "role": "reviewer",
+        "session": "s-2",
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    },
+    "current": {
+      "adp_binding_version": "2.2.0",
+      "binding": {
+        "id": "b-1",
+        "role": "reviewer",
+        "session": "s-1",
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "adp_conformance": "1",
+  "target": {
+    "doc": "ADP-2",
+    "since": "2.2.0",
+    "kind": "binding"
+  },
+  "rules": [
+    "G-12",
+    "G-13"
+  ],
+  "expect": "pass",
+  "description": "Binding that supersedes the current binding of the reviewer role by exactly its id, so the chain continues and does not fork (G-12, G-13).",
+  "input": {
+    "binding": {
+      "adp_binding_version": "2.2.0",
+      "binding": {
+        "id": "b-2",
+        "role": "reviewer",
+        "session": "s-2",
+        "supersedes": "b-1",
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    },
+    "current": {
+      "adp_binding_version": "2.2.0",
+      "binding": {
+        "id": "b-1",
+        "role": "reviewer",
+        "session": "s-1",
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    }
+  }
+}

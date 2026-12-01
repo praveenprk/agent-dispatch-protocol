@@ -1,0 +1,37 @@
+{
+  "adp_conformance": "1",
+  "target": {
+    "doc": "ADP-2",
+    "since": "2.2.0",
+    "kind": "binding"
+  },
+  "rules": [
+    "G-13"
+  ],
+  "expect": "fail",
+  "description": "Binding that supersedes b-1 while b-2 is the current binding, so it would fork the chain (G-13).",
+  "input": {
+    "binding": {
+      "adp_binding_version": "2.2.0",
+      "binding": {
+        "id": "b-3",
+        "role": "reviewer",
+        "session": "s-3",
+        "supersedes": "b-1",
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    },
+    "current": {
+      "adp_binding_version": "2.2.0",
+      "binding": {
+        "id": "b-2",
+        "role": "reviewer",
+        "session": "s-2",
+        "supersedes": "b-1",
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    }
+  }
+}
