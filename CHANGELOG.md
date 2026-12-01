@@ -75,6 +75,22 @@ dates on `main`.
 
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
+| 2026-11-29 | #56 | Proposal | ADP-A-013 Q3: the maintainer ruled the optional sentence (whether a runtime that stops work at a deadline writes `x-adp-finished-at`) stays out. Recorded next to the Q3 answer. | — |
+| 2026-11-29 | #55 | Proposal | Decisions recorded on ADP-A-012 to ADP-A-015: each ACCEPTED as written, with the maintainer's answers to its questions. | — |
+| 2026-11-29 | #54 | Proposal | ADP-A-015 drafted: a signed single-holder role binding for ADP-2 (G-12, G-13), handover order, runtime duties. Labelled `security`. | — |
+| 2026-11-28 | #53 | Proposal | ADP-A-014 Q1 to Q4 answered: every project-specific identifier and description is replaced (Q1 B), the neutral subject is a refund flow (Q2), `DEFECTS.md` and git history stay as they are (Q3, Q4). | — |
+| 2026-11-28 | #52 | Docs | Cleanup pass: the README drops its stale layout tree and its "Spec finalized" claim; ADP-A-014 drafted, neutral names for the spec, README and examples. | — |
+| 2026-11-28 | #51 | CI | The `adp` checks run on pull requests into any base, so a pull request stacked on another branch is checked at once, before its base merges. | — |
+| 2026-11-28 | #50 | Proposal | ADP-A-011 decided: ACCEPTED. Draft C6 (ADP-A-012) and the C7 note (ADP-A-013); C8 and C10 not drafted, C9 deferred. | — |
+| 2026-11-28 | #49 | Docs | The `adp-0/v1.3.0` and `adp-v0.1.0` tags recorded as made; ADP-0 1.2.0 noted as sharing the 1.3.0 tag; the crate 0.1.0 release dated. | — |
+| 2026-11-28 | #48 | Proposal | ADP-A-013 drafted: an informative timing note — response time, turnaround, and the `x-adp-issued-at`, `x-adp-started-at`, `x-adp-finished-at` metadata keys. Not yet decided. | — |
+| 2026-11-28 | #47 | Proposal | ADP-A-012 drafted: an optional `dispatch.deadline` in UTC, checked by V-13; work stopped at it reports `BLOCKED` with `blocker: deadline`; G-11 keeps it within the grant's `expires_at`. Not yet decided. | — |
+| 2026-11-28 | #46 | Defects | ADP-D-017 and ADP-D-023 marked RESOLVED, by ADP-A-008 commits `f6137f0` and `8dcee38`. | — |
+| 2026-11-27 | #45 | Proposal | ADP-A-011 drafted: ADP's dispatch model assessed against OSTEP Part 1 scheduling, with candidates C6 and C7 named for later proposals. Not yet decided. | — |
+| 2026-11-27 | #44 | Docs | Repository history rows added for #30 to #39. | — |
+| 2026-11-27 | #43 | Tooling | The hook tests match eng-principles `f8743aa`; `pre-push` also protects `stable`. | — |
+| 2026-11-27 | #42 | CI | `check-commits` lets a GitHub-signed Dependabot version bump through; commits already on `main` are not checked again. | — |
+| 2026-11-27 | #41 | CI | The shared commit check is pinned at eng-principles `f8743aa`. | — |
 | 2026-11-27 | #39 | CI | The `adp` checks also run on pull requests into `stable`, so a release pull request gets the checks `stable-integrity` requires. | — |
 | 2026-11-26 | #37 | Tooling | `scripts/hooks/commit-msg` matches the shared check's version (eng-principles `b7ff0ab`): a tool attribution line is refused, and config may come from `ENG_HOOKS_CONFIG`. | — |
 | 2026-11-26 | #38 | CI | eng-principles' shared commit check adopted (`commit-check.yml`, pinned to `b7ff0ab`). It also checks the pull request title and description. The `commits` job skips Dependabot pull requests. Replaces #36. | — |
