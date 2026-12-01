@@ -3,7 +3,7 @@
 | Field       | Value                                  |
 |-------------|----------------------------------------|
 | **ID**      | ADP-A-016                              |
-| **Target**  | ADP-1 (new §12); ADP-2 (new §8)        |
+| **Target**  | ADP-1 (new §12); ADP-2 (new §7)        |
 | **Resolves**| No defect                              |
 | **Bump**    | ADP-1 Patch; ADP-2 Patch               |
 | **Author**  | Contributor (agent-drafted, ADP-0 §8)  |
@@ -20,8 +20,8 @@ and sensitive information without changing protocol behavior.
 | Area | Effect when applied |
 |------|---------------------|
 | ADP-1 (new §12) | Documents risks from forged, replayed, or over-broad dispatches and reports; protocol and runtime boundaries; privacy considerations |
-| ADP-2 (new §8) | Documents risks from forged, replayed, or over-broad grants and dispatches; grant invariants and runtime responsibilities |
-| Version impact | ADP-1 patch; ADP-2 patch. No schema, validation, or envelope changes |
+| ADP-2 (new §7) | Documents risks from forged, replayed, or over-broad grants and dispatches; grant invariants and runtime responsibilities |
+| Version impact | ADP-1 and ADP-2 each take the next patch version at the time of application. No schema, validation, or envelope changes |
 | Conformance | None; no vector or verdict changes |
 
 ---
@@ -74,11 +74,11 @@ Add after §11:
 > and operators should limit access, retention, and disclosure of
 > envelopes and reports according to their contents.
 
-### C2: ADP-2, new §8 Security Considerations
+### C2: ADP-2, new §7 Security Considerations
 
-Add after §7:
+Add after §6 and before "Recommended span for R2 classes (Informative)":
 
-> ## 8. Security Considerations
+> ## 7. Security Considerations
 >
 > ADP-2 limits dispatch authority through a grant chain, but a forged or
 > altered dispatch or grant can misstate the requested action or authority
@@ -94,7 +94,8 @@ Add after §7:
 > grantable types; G-3 limits a dispatch to those types; G-4 limits read
 > and write paths; G-5 requires delegation to narrow authority; G-6 limits
 > grant-chain depth; G-7 protects guardrails and excludes overlapping
-> protected write scope; G-10 requires limiting fields; and G-11 bounds
+> protected write scope; G-10 requires a well-formed grant (every required
+> field, UTC expiry, a supported version); and G-11 bounds
 > a dispatch deadline by grant expiry. These checks constrain documents,
 > but do not prove that a grant was approved by an authorized human or
 > that a runtime enforces the checks. Signature fields are checked for
@@ -102,6 +103,10 @@ Add after §7:
 > caller supplies a key (§6). A valid dispatch proves only that the
 > orchestrator asked within the authority represented by the supplied
 > documents, not that the agent acted within it (§6).
+>
+> Codebase events (§2.1) require a human-signed record whose span is
+> limited by blast radius (G-9); the record's `span` bounds how long an
+> approval lasts. `validate_record` (§6), not `validate`, checks G-9.
 >
 > ADP-2 does not provide transport security, signing algorithms, key
 > distribution or protection, or secret storage. Deployments must secure
@@ -120,9 +125,10 @@ Add after §7:
 
 ### C3: headers and Revision Logs
 
-On application, increment ADP-1 from 1.2.1 to 1.2.2 and ADP-2 from
-2.1.0 to 2.1.1. Set each document date to the application date. Add a
-Revision Log entry identifying this proposal and the new section.
+On application, each document takes the next patch version at the time
+of application (ADP-1 patch, ADP-2 patch), per ADP-0 §7. Set each
+document date to the application date. Add a Revision Log entry
+identifying this proposal and the new section.
 
 ---
 
@@ -130,8 +136,8 @@ Revision Log entry identifying this proposal and the new section.
 
 | Document | Bump | Reason |
 |----------|------|--------|
-| ADP-1 | Patch (1.2.2) | Security explanation only; no validation or envelope change |
-| ADP-2 | Patch (2.1.1) | Security explanation only; no grant or authority rule change |
+| ADP-1 | Patch (next patch version at the time of application) | Security explanation only; no validation or envelope change |
+| ADP-2 | Patch (next patch version at the time of application) | Security explanation only; no grant or authority rule change |
 
 The patch classification follows ADP-1 §9 and ADP-0 §7: no normative
 behavior changes.
