@@ -1,0 +1,29 @@
+{
+  "adp_conformance": "1",
+  "target": {
+    "doc": "ADP-2",
+    "since": "2.2.0",
+    "kind": "binding"
+  },
+  "rules": [
+    "G-12"
+  ],
+  "expect": "fail",
+  "description": "Binding whose session lists two sessions, where G-12 requires session to be exactly one session.",
+  "input": {
+    "binding": {
+      "adp_binding_version": "2.2.0",
+      "binding": {
+        "id": "b-1",
+        "role": "reviewer",
+        "session": [
+          "s-1",
+          "s-2"
+        ],
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    },
+    "current": null
+  }
+}

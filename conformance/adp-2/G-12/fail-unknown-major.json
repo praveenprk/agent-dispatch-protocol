@@ -1,0 +1,26 @@
+{
+  "adp_conformance": "1",
+  "target": {
+    "doc": "ADP-2",
+    "since": "2.2.0",
+    "kind": "binding"
+  },
+  "rules": [
+    "G-12"
+  ],
+  "expect": "fail",
+  "description": "Binding with adp_binding_version 3.0.0, whose major version the validator does not implement (G-12).",
+  "input": {
+    "binding": {
+      "adp_binding_version": "3.0.0",
+      "binding": {
+        "id": "b-1",
+        "role": "reviewer",
+        "session": "s-1",
+        "signed_by": "maintainer",
+        "signature": "sig-1"
+      }
+    },
+    "current": null
+  }
+}
