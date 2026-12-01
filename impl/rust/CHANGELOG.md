@@ -14,6 +14,9 @@ own history in the root `CHANGELOG.md`.
 ### Added
 
 - `dispatch.deadline` is checked under V-13 (ADP-A-012).
+- `v1::TIMING_ISSUED_AT`, `v1::TIMING_STARTED_AT` and
+  `v1::TIMING_FINISHED_AT`: the ADP-1 §5 timing `metadata` key names
+  (ADP-A-013).
 
 ## [0.1.0] - 2026-11-28
 
