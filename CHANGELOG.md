@@ -39,6 +39,7 @@ repository since its first commit. Newest first.
 
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
+| 2.2.0 | 2026-12-01 | Minor | Role binding (§4.4): a single-holder role passes between sessions only by a human-signed binding that supersedes the current one (G-12, G-13). Runtime fencing and signature verification (§6). | None | — | ADP-A-015 | — |
 | 2.1.0 | 2026-11-29 | Minor | New G-11: a dispatch deadline is no later than the grant's `expires_at`, compared as instants. The runtime enforces it. | None. | — | ADP-A-012 | — |
 | 2.0.1 | 2026-11-17 | Patch | §3 note: `SOURCE` is not an ADP-1 keyword. Editorial. | None. | — | ADP-A-007 | #21, #22 |
 | 2.0.0 | 2026-11-17 | Major | Grant id, paths, globs and overlap defined (§4.1, §4.2). Codebase event record and `validate_record` (§4.3, §6). AT-VERIFY and codebase events are never inferred (§3). Every limiting grant field required (G-10). | Grants use `adp_grant_version` 2.x, carry every limiting field, and give `expires_at` in UTC (`Z`). Records are full documents checked by `validate_record`. | D-018, D-019, D-020, D-021, D-022 | ADP-A-006 | #19, #20 |
