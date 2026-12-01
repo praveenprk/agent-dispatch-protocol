@@ -13,6 +13,15 @@ use crate::{Rule, Verdict, Violation};
 /// The version of ADP-1 this module implements.
 pub const SPEC_VERSION: &str = "1.2.0";
 
+/// The dispatch `metadata` key `x-adp-issued-at`, written by the orchestrator (ADP-1 §5 Timing (Informative)).
+pub const TIMING_ISSUED_AT: &str = "x-adp-issued-at";
+
+/// The report `metadata` key `x-adp-started-at`, written by the runtime (ADP-1 §5 Timing (Informative)).
+pub const TIMING_STARTED_AT: &str = "x-adp-started-at";
+
+/// The report `metadata` key `x-adp-finished-at`, written by the runtime (ADP-1 §5 Timing (Informative)).
+pub const TIMING_FINISHED_AT: &str = "x-adp-finished-at";
+
 /// The minor version of ADP-1 this module implements. Fields unknown at
 /// this minor version are ignored only when an envelope declares a higher
 /// one (ADP-1 §7.3).
@@ -655,8 +664,18 @@ fn child(at: &str, key: &str) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::{child, deadline_ok, is_metadata_key, is_tier, is_utc_date_time};
+    use super::{
+        TIMING_FINISHED_AT, TIMING_ISSUED_AT, TIMING_STARTED_AT, child, deadline_ok,
+        is_metadata_key, is_tier, is_utc_date_time,
+    };
     use serde_json::json;
+
+    #[test]
+    fn timing_keys_have_the_metadata_key_form() {
+        for key in [TIMING_ISSUED_AT, TIMING_STARTED_AT, TIMING_FINISHED_AT] {
+            assert!(is_metadata_key(key), "{key:?} should have the §3.5 form");
+        }
+    }
 
     #[test]
     fn metadata_key_form() {
