@@ -1,4 +1,4 @@
-adp_version: "1.0.0"
+adp_version: "1.2.0"
 
 dispatch:
   agent: "impl-agent"
@@ -9,6 +9,7 @@ dispatch:
     - "V-001-02"
   gate: "CODE"
   branch: "rfc/RFC-001-refund-flow"
+  deadline: "2026-12-18T18:00:00Z"
 
 context:
   read:
