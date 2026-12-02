@@ -16,8 +16,8 @@ repository since its first commit. Newest first.
 | Document | Version | Tag |
 |----------|---------|-----|
 | ADP-0 Governance | 1.3.0 | `adp-0/v1.3.0` |
-| ADP-1 Agent Dispatch Protocol | 1.2.3 | `adp-1/v1.2.3` |
-| ADP-2 Dispatch Authority | 2.2.1 | `adp-2/v2.2.1` |
+| ADP-1 Agent Dispatch Protocol | 1.1.1 | `adp-1/v1.1.1` |
+| ADP-2 Dispatch Authority | 2.0.1 | `adp-2/v2.0.1` |
 | Rust crate `adp` | 0.1.0 | `adp-v0.1.0` |
 
 ---

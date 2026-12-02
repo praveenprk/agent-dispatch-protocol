@@ -568,7 +568,7 @@ resources (`context.read`, `produce`), and metadata (§3.5, §4).
 Reports can carry sensitive findings, blocker details, artifact
 references, and metadata (`items`, `report.anchor`, §5). Implementations
 and operators should limit access, retention, and disclosure of
-envelopes and reports.
+envelopes and reports according to their contents.
 
 ---
 
