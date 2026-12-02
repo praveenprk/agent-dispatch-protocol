@@ -27,9 +27,9 @@ repository since its first commit. Newest first.
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
 | 1.2.3 | 2026-12-02 | Patch | §12 Security Considerations added. Editorial. | None | — | ADP-A-016 | — |
-| 1.2.2 | 2026-11-30 | Patch | §3.5 example, README Quick Start and examples use neutral names. Editorial. | None | — | ADP-A-014 | — |
-| 1.2.1 | 2026-11-29 | Patch | Informative timing note: response time and turnaround, with keys `x-adp-issued-at`, `x-adp-started-at` and `x-adp-finished-at`. | None. | — | ADP-A-013 | — |
-| 1.2.0 | 2026-11-29 | Minor | Optional `dispatch.deadline`, an RFC 3339 date-time in UTC, checked by V-13. Work stopped at the deadline reports `BLOCKED` with `blocker: deadline`. | None; nothing valid becomes invalid. | — | ADP-A-012 | — |
+| 1.2.2 | 2026-11-30 | Patch | §3.5 example, README Quick Start and examples use neutral names. Editorial. | None | — | ADP-A-014 | #52, #61 |
+| 1.2.1 | 2026-11-29 | Patch | Informative timing note: response time and turnaround, with keys `x-adp-issued-at`, `x-adp-started-at` and `x-adp-finished-at`. | None. | — | ADP-A-013 | #48, #59 |
+| 1.2.0 | 2026-11-29 | Minor | Optional `dispatch.deadline`, an RFC 3339 date-time in UTC, checked by V-13. Work stopped at the deadline reports `BLOCKED` with `blocker: deadline`. | None; nothing valid becomes invalid. | — | ADP-A-012 | #47, #57 |
 | 1.1.1 | 2026-11-17 | Patch | `SOURCE` is the `source` field, not a keyword. Field constraints written down (§4.5, §5.5) and checked by new V-13 and R-12. `COMPLETE` requires every exit result `true` (new R-13). Tier selection is informative, lowest tier wins on conflict. Deduplication is SHOULD NOT. | A `COMPLETE` report with a failed exit result is now rejected: report `BLOCKED` instead. Nothing else the published schemas accepted is rejected. | D-001, D-002, D-008, D-010, D-013, D-024, D-025 | ADP-A-007 | #21, #22 |
 | 1.1.0 | 2026-11-16 | Minor | Extensions live in `metadata` on the work item, dispatch and report, with keys `x-{namespace}-{name}`. Unknown fields are rejected at every level for a known minor version, ignored for a higher one. New V-12, R-10, R-11. | Move extension keys into `metadata`. A misspelt field is now rejected. | D-003, D-006, D-007 | ADP-A-005 | #15, #16 |
 | 1.0.2 | 2026-11-16 | Patch | `adp_version` is SemVer 2.0.0; major version 1 checked by new V-11 and R-09. | An envelope with a non-SemVer version, or a major version other than 1, is rejected. | D-004, D-009 | ADP-A-004 | #13, #14 |
@@ -41,8 +41,8 @@ repository since its first commit. Newest first.
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
 | 2.2.1 | 2026-12-02 | Patch | §7 Security Considerations added. Editorial. | None | — | ADP-A-016 | — |
-| 2.2.0 | 2026-12-01 | Minor | Role binding (§4.4): a single-holder role passes between sessions only by a human-signed binding that supersedes the current one (G-12, G-13). Runtime fencing and signature verification (§6). | None | — | ADP-A-015 | — |
-| 2.1.0 | 2026-11-29 | Minor | New G-11: a dispatch deadline is no later than the grant's `expires_at`, compared as instants. The runtime enforces it. | None. | — | ADP-A-012 | — |
+| 2.2.0 | 2026-12-01 | Minor | Role binding (§4.4): a single-holder role passes between sessions only by a human-signed binding that supersedes the current one (G-12, G-13). Runtime fencing and signature verification (§6). | None | — | ADP-A-015 | #54, #65 |
+| 2.1.0 | 2026-11-29 | Minor | New G-11: a dispatch deadline is no later than the grant's `expires_at`, compared as instants. The runtime enforces it. | None. | — | ADP-A-012 | #47, #57 |
 | 2.0.1 | 2026-11-17 | Patch | §3 note: `SOURCE` is not an ADP-1 keyword. Editorial. | None. | — | ADP-A-007 | #21, #22 |
 | 2.0.0 | 2026-11-17 | Major | Grant id, paths, globs and overlap defined (§4.1, §4.2). Codebase event record and `validate_record` (§4.3, §6). AT-VERIFY and codebase events are never inferred (§3). Every limiting grant field required (G-10). | Grants use `adp_grant_version` 2.x, carry every limiting field, and give `expires_at` in UTC (`Z`). Records are full documents checked by `validate_record`. | D-018, D-019, D-020, D-021, D-022 | ADP-A-006 | #19, #20 |
 | 1.0.0 | 2026-11-16 | — | Initial Draft: approval-rooted, session-bound grants; human signature for creating or deleting a codebase; approval and merge stay human. | — | — | ADP-A-002 | #8, #10, #17 |
@@ -78,6 +78,17 @@ dates on `main`.
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
 | 2026-12-02 | — | Apply | ADP-A-016: security considerations added to both specifications. | ADP-1 1.2.3, ADP-2 2.2.1 |
+| 2026-12-02 | #67 | Defects | ADP-D-026 filed: ADP-2 §6 says "Two pure functions" and names three (validate, validate_record, validate_binding). | — |
+| 2026-12-02 | #66 | Docs | Repository history rows added for #41 to #56. | — |
+| 2026-12-02 | #65 | Apply | ADP-A-015 applied: ADP-2 2.2.0, role binding (§4.4), G-12 and G-13, and seven conformance vectors. | ADP-2 2.2.0 |
+| 2026-12-02 | #64 | Docs | The tier 3 example carries a `dispatch.deadline` and declares ADP-1 1.2.0. | — |
+| 2026-12-02 | #63 | Docs | The README states the crate's claim: ADP-1 1.2.0 on `main`, ADP-1 1.1.1 in the released 0.1.0. | — |
+| 2026-12-02 | #62 | Apply | ADP-A-013 applied: the crate exports the ADP-1 §5 timing `metadata` key names. | — |
+| 2026-12-02 | #61 | Apply | ADP-A-014 applied: ADP-1 1.2.2, neutral names in the §3.5 example, the README and the examples. | ADP-1 1.2.2 |
+| 2026-12-02 | #60 | Proposal | ADP-A-016 drafted: Security Considerations for ADP-1 and ADP-2. Not yet decided. | — |
+| 2026-11-30 | #59 | Apply | ADP-A-013 applied: ADP-1 1.2.1, the informative timing note. | ADP-1 1.2.1 |
+| 2026-11-29 | #58 | Docs | CONTRIBUTING lists every local check the CI jobs run. | — |
+| 2026-11-29 | #57 | Apply | ADP-A-012 applied: `dispatch.deadline` (ADP-1 1.2.0), G-11 (ADP-2 2.1.0), the schema change, the vectors and the crate's deadline check. | ADP-1 1.2.0, ADP-2 2.1.0 |
 | 2026-11-29 | #56 | Proposal | ADP-A-013 Q3: the maintainer ruled the optional sentence (whether a runtime that stops work at a deadline writes `x-adp-finished-at`) stays out. Recorded next to the Q3 answer. | — |
 | 2026-11-29 | #55 | Proposal | Decisions recorded on ADP-A-012 to ADP-A-015: each ACCEPTED as written, with the maintainer's answers to its questions. | — |
 | 2026-11-29 | #54 | Proposal | ADP-A-015 drafted: a signed single-holder role binding for ADP-2 (G-12, G-13), handover order, runtime duties. Labelled `security`. | — |
