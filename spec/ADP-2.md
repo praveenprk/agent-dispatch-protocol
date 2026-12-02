@@ -4,10 +4,10 @@
 |--------------|-----------------------------------------|
 | **ID**       | ADP-2                                   |
 | **Title**    | Dispatch Authority                      |
-| **Version**  | 2.2.0                                   |
+| **Version**  | 2.2.1                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
-| **Date**     | 2026-12-01                              |
+| **Date**     | 2026-12-02                              |
 
 ---
 
@@ -343,6 +343,65 @@ step 4, and before step 4 its role acts are refused.
 
 ---
 
+## 7. Security Considerations
+
+ADP-2 limits dispatch authority through a grant chain, but a forged or
+altered dispatch or grant can misstate the requested action or authority
+if its origin and integrity are not established outside the validator.
+`validate` checks the dispatch against the supplied grant chain; it
+does not authenticate how those documents were obtained (§6). A replayed
+dispatch can repeat authorized work; grants end at `expires_at` or
+session end and are never renewed (G-8), and G-11 requires a dispatch
+deadline, when present, not to exceed the grant expiry. Those limits do
+not themselves prevent replay during the authorization window.
+
+An over-broad grant could authorize more than intended. G-2 limits
+grantable types; G-3 limits a dispatch to those types; G-4 limits read
+and write paths; G-5 requires delegation to narrow authority; G-6 limits
+grant-chain depth; G-7 protects guardrails and excludes overlapping
+protected write scope; G-10 requires a well-formed grant (every required
+field, UTC expiry, a supported version); and G-11 bounds
+a dispatch deadline by grant expiry. These checks constrain documents,
+but do not prove that a grant was approved by an authorized human or
+that a runtime enforces the checks. Signature fields are checked for
+presence and non-emptiness; signatures are verified only when the
+caller supplies a key (§6). A valid dispatch proves only that the
+orchestrator asked within the authority represented by the supplied
+documents, not that the agent acted within it (§6).
+
+Codebase events (§2.1) require a human-signed record whose span is
+limited by blast radius (G-9); the record's `span` bounds how long an
+approval lasts. `validate_record` (§6), not `validate`, checks G-9;
+`validate_binding` (§6) checks G-12 and G-13.
+
+A role binding (§4.4) gives one session a role. A forged binding, or a
+message from a session claiming the role, must not change its holder:
+§4.4 says a session message is not a binding, and §6 runtime duty 3
+changes the current binding only after verifying its signature against
+the key of a human authorised to bind that role. G-12 checks a binding's
+format and that a signature is present, not that it is valid; G-13
+prevents a binding from forking the chain. Stale or replayed role acts
+from a superseded session are refused by binding-id fencing (§6 runtime
+duties 1 and 2). The current binding and the list of authorised humans
+and their keys must be stored where G-7 protects them (§6 runtime duty 4).
+
+ADP-2 does not provide transport security, signing algorithms, key
+distribution or protection, or secret storage. Deployments must secure
+grant, record, dispatch, and report delivery and storage, verify
+signatures against trusted keys where required, and enforce runtime
+duties (§6), including expiry, deadlines, protected paths, and actual
+effects. A validator alone is not an authorization enforcement
+boundary.
+
+Grants and records expose session and issuer identities, approval
+references, codebase boundaries, paths, tools, protected locations,
+event classes, and signer identities (§4). Dispatches and reports can
+also carry sensitive work descriptions, paths, findings, and artifact
+references (ADP-1 §§4–5). Operators should restrict access to and
+retention of these documents according to their contents.
+
+---
+
 ## Recommended span for R2 classes (Informative)
 
 `span` stays a required field with no default (G-9). A default would sign
@@ -378,3 +437,5 @@ human's view of the work.
 | 2026-12-01 | 2.2.0. Role binding (§4.4), G-12, G-13,           |
 |            | validate_binding and runtime duties for roles     |
 |            | (§6). ADP-A-015.                                  |
+| 2026-12-02 | 2.2.1. §7 Security Considerations added.          |
+|            | Editorial. ADP-A-016.                            |

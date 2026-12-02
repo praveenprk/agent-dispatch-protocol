@@ -26,6 +26,7 @@ repository since its first commit. Newest first.
 
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
+| 1.2.3 | 2026-12-02 | Patch | §12 Security Considerations added. Editorial. | None | — | ADP-A-016 | — |
 | 1.2.2 | 2026-11-30 | Patch | §3.5 example, README Quick Start and examples use neutral names. Editorial. | None | — | ADP-A-014 | — |
 | 1.2.1 | 2026-11-29 | Patch | Informative timing note: response time and turnaround, with keys `x-adp-issued-at`, `x-adp-started-at` and `x-adp-finished-at`. | None. | — | ADP-A-013 | — |
 | 1.2.0 | 2026-11-29 | Minor | Optional `dispatch.deadline`, an RFC 3339 date-time in UTC, checked by V-13. Work stopped at the deadline reports `BLOCKED` with `blocker: deadline`. | None; nothing valid becomes invalid. | — | ADP-A-012 | — |
@@ -39,6 +40,7 @@ repository since its first commit. Newest first.
 
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
+| 2.2.1 | 2026-12-02 | Patch | §7 Security Considerations added. Editorial. | None | — | ADP-A-016 | — |
 | 2.2.0 | 2026-12-01 | Minor | Role binding (§4.4): a single-holder role passes between sessions only by a human-signed binding that supersedes the current one (G-12, G-13). Runtime fencing and signature verification (§6). | None | — | ADP-A-015 | — |
 | 2.1.0 | 2026-11-29 | Minor | New G-11: a dispatch deadline is no later than the grant's `expires_at`, compared as instants. The runtime enforces it. | None. | — | ADP-A-012 | — |
 | 2.0.1 | 2026-11-17 | Patch | §3 note: `SOURCE` is not an ADP-1 keyword. Editorial. | None. | — | ADP-A-007 | #21, #22 |
@@ -75,6 +77,7 @@ dates on `main`.
 
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
+| 2026-12-02 | — | Apply | ADP-A-016: security considerations added to both specifications. | ADP-1 1.2.3, ADP-2 2.2.1 |
 | 2026-11-29 | #56 | Proposal | ADP-A-013 Q3: the maintainer ruled the optional sentence (whether a runtime that stops work at a deadline writes `x-adp-finished-at`) stays out. Recorded next to the Q3 answer. | — |
 | 2026-11-29 | #55 | Proposal | Decisions recorded on ADP-A-012 to ADP-A-015: each ACCEPTED as written, with the maintainer's answers to its questions. | — |
 | 2026-11-29 | #54 | Proposal | ADP-A-015 drafted: a signed single-holder role binding for ADP-2 (G-12, G-13), handover order, runtime duties. Labelled `security`. | — |
