@@ -45,6 +45,11 @@ python scripts/ci/check_conformance.py
 sh scripts/ci/check-schema-gate "$BASE" HEAD
 sh scripts/ci/test python
 python scripts/ci/check_defects.py "$BASE"
+shell_scripts=$( { git ls-files | xargs grep -l -E '^#!.*(ba|z)?sh'; git ls-files '*.sh'; } | grep -v '^scripts/hooks/' | sort -u )
+shellcheck $shell_scripts
+shellcheck -e SC2034,SC2016 scripts/hooks/commit-msg scripts/hooks/install scripts/hooks/pre-push scripts/hooks/test
+ruff check scripts/ci/*.py
+ruff format --check scripts/ci/*.py
 cd impl/rust && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked && cargo doc --locked --no-deps
 cargo +1.85.0 test --locked   # MSRV (ADP-A-008 C2.1(e)); needs rustup toolchain install 1.85.0
 ```

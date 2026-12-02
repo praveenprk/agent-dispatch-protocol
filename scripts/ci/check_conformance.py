@@ -14,6 +14,7 @@ Checks:
 Usage: python3 scripts/ci/check_conformance.py      (from the repo root)
 Needs: jsonschema. Exit: 0 pass, 1 any failure. Quiet on success.
 """
+
 import json
 import re
 import sys
@@ -24,20 +25,26 @@ from jsonschema import Draft202012Validator
 FIELDS = ("adp_conformance", "target", "rules", "expect", "description", "input")
 NAME = re.compile(r"^(pass|fail)-[a-z0-9]+(?:-[a-z0-9]+)*\.json$")
 DEFECT = re.compile(r"^ADP-D-[0-9]{3}$")
-RULE_ROW = re.compile(r"^\| ([A-Z]+-[0-9]{2}) +\|", re.M)
+RULE_ROW = re.compile(r"^\| ([A-Z]+-[0-9]{2}) +\|", re.MULTILINE)
 SCHEMAS = {  # doc -> kind -> schema file
-    "ADP-1": {"dispatch": "schema/dispatch.schema.json",
-              "report": "schema/report.schema.json"},
-    "ADP-2": {"grant": "schema/grant.schema.json",
-              "record": "schema/record.schema.json"},
+    "ADP-1": {
+        "dispatch": "schema/dispatch.schema.json",
+        "report": "schema/report.schema.json",
+    },
+    "ADP-2": {
+        "grant": "schema/grant.schema.json",
+        "record": "schema/record.schema.json",
+    },
 }
 
 failed = False
+
 
 def fail(msg):
     global failed
     failed = True
     print(msg, file=sys.stderr)
+
 
 def defect_status():
     status, cur = {}, None
@@ -50,15 +57,20 @@ def defect_status():
             cur = None
     return status
 
+
 validators = {}
+
+
 def verdict(doc, kind, inp):
     path = SCHEMAS.get(doc, {}).get(kind)
     if path is None:
         return None
     if path not in validators:
         validators[path] = Draft202012Validator(
-            json.loads(Path(path).read_text(encoding="utf-8")))
+            json.loads(Path(path).read_text(encoding="utf-8"))
+        )
     return "pass" if validators[path].is_valid(inp) else "fail"
+
 
 status = defect_status()
 covered = {}  # doc -> {"pass": set(rules), "fail": set(rules)}
@@ -95,29 +107,46 @@ for path in sorted(root.rglob("*")):
     t, rules, expect = v["target"], v["rules"], v["expect"]
     ok = True
     if v["adp_conformance"] != "1":
-        fail(f"{path}: adp_conformance is not \"1\""); ok = False
-    if not (isinstance(t, dict) and all(isinstance(t.get(k), str) and t[k] for k in ("doc", "since", "kind"))):
-        fail(f"{path}: target needs doc, since, kind"); ok = False
+        fail(f'{path}: adp_conformance is not "1"')
+        ok = False
+    if not (
+        isinstance(t, dict)
+        and all(isinstance(t.get(k), str) and t[k] for k in ("doc", "since", "kind"))
+    ):
+        fail(f"{path}: target needs doc, since, kind")
+        ok = False
     elif t["doc"].lower() != docdir:
-        fail(f"{path}: target.doc {t['doc']} does not match directory {docdir}"); ok = False
-    if not (isinstance(rules, list) and rules and all(isinstance(r, str) and r for r in rules)):
-        fail(f"{path}: rules must be a non-empty list of rule ids"); ok = False
+        fail(f"{path}: target.doc {t['doc']} does not match directory {docdir}")
+        ok = False
+    if not (
+        isinstance(rules, list)
+        and rules
+        and all(isinstance(r, str) and r for r in rules)
+    ):
+        fail(f"{path}: rules must be a non-empty list of rule ids")
+        ok = False
     if expect not in ("pass", "fail") or not name.startswith(f"{expect}-"):
-        fail(f"{path}: expect {expect!r} does not match the file name"); ok = False
+        fail(f"{path}: expect {expect!r} does not match the file name")
+        ok = False
     if not (isinstance(v["description"], str) and v["description"].strip()):
-        fail(f"{path}: description is empty"); ok = False
+        fail(f"{path}: description is empty")
+        ok = False
     kd = v.get("known_defect")
     if kd is not None and not (isinstance(kd, str) and DEFECT.match(kd)):
-        fail(f"{path}: known_defect is not an ADP-D-NNN id"); ok = False
+        fail(f"{path}: known_defect is not an ADP-D-NNN id")
+        ok = False
     if not ok:
         continue
     if expect == "fail":
         if len(rules) != 1:
-            fail(f"{path}: a fail vector lists exactly one rule (§5.6.2)"); continue
+            fail(f"{path}: a fail vector lists exactly one rule (§5.6.2)")
+            continue
         if ruledir != rules[0]:
-            fail(f"{path}: directory {ruledir} is not its rule {rules[0]}"); continue
+            fail(f"{path}: directory {ruledir} is not its rule {rules[0]}")
+            continue
     elif ruledir != "_valid" and ruledir not in rules:
-        fail(f"{path}: directory {ruledir} is not in its rules"); continue
+        fail(f"{path}: directory {ruledir} is not in its rules")
+        continue
 
     doc = t["doc"]
     cov = covered.setdefault(doc, {"pass": set(), "fail": set()})
@@ -148,6 +177,8 @@ for doc, cov in sorted(covered.items()):
     for rule in RULE_ROW.findall(spec.read_text(encoding="utf-8")):
         for expect in ("pass", "fail"):
             if rule not in cov[expect]:
-                fail(f"conformance/{doc.lower()}: {rule} has no {expect} vector (§5.6.3 rule 4)")
+                fail(
+                    f"conformance/{doc.lower()}: {rule} has no {expect} vector (§5.6.3 rule 4)"
+                )
 
 sys.exit(1 if failed else 0)

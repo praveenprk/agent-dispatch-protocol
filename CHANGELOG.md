@@ -11,6 +11,10 @@ repository since its first commit. Newest first.
   the version on `main`.
 - **Status:** every document is a Draft. Releases are marked pre-release.
 
+## Unreleased
+
+- Add ShellCheck and Ruff checks to CI; Rust formatting and Clippy checks were already enabled.
+
 ## Latest
 
 | Document | Version | Tag |
@@ -77,6 +81,7 @@ dates on `main`.
 
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
+| 2026-12-03 | — | CI | Run ShellCheck and Ruff in CI; Rust formatting and Clippy checks were already enabled. | — |
 | 2026-12-02 | — | Apply | ADP-A-016: security considerations added to both specifications. | ADP-1 1.2.3, ADP-2 2.2.1 |
 | 2026-11-29 | #56 | Proposal | ADP-A-013 Q3: the maintainer ruled the optional sentence (whether a runtime that stops work at a deadline writes `x-adp-finished-at`) stays out. Recorded next to the Q3 answer. | — |
 | 2026-11-29 | #55 | Proposal | Decisions recorded on ADP-A-012 to ADP-A-015: each ACCEPTED as written, with the maintainer's answers to its questions. | — |
