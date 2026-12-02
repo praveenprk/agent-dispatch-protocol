@@ -307,7 +307,7 @@ step 4, and before step 4 its role acts are refused.
 
 ## 6. Validation and enforcement
 
-- **Validators.** Two pure functions, like ADP-1 §7:
+- **Validators.** Three pure functions, like ADP-1 §7:
   - `validate(dispatch, grant_chain)` checks G-1 to G-7, G-10 and G-11.
     `grant_chain` is the grant the dispatch lists and its ancestors.
   - `validate_record(record)` checks G-9 and the record format (§4.3).
