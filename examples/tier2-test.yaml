@@ -15,7 +15,7 @@ context:
     - path: "docs/design/refund-flow-contract.md"
   ignore:
     - "src/*.py"
-    - "tests/spec/test_spec_001*.py"
+    - "tests/spec/test_spec_001.py"
 
 produce:
   - path: "tests/spec/test_spec_001_destructive_ops.py"
