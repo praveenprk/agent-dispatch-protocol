@@ -77,8 +77,8 @@ dates on `main`.
 
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
-| 2026-11-29 | #57 | Apply | ADP-A-012: optional `dispatch.deadline` in ADP-1 (§4.2, V-13) and G-11 in ADP-2; 7 vectors; the crate checks `deadline` under V-13 and claims ADP-1 1.2.0 under Unreleased. | ADP-1 1.2.0, ADP-2 2.1.0 |
 | 2026-12-02 | — | Apply | ADP-A-016: security considerations added to both specifications. | ADP-1 1.2.3, ADP-2 2.2.1 |
+| 2026-11-29 | #57 | Apply | ADP-A-012: optional `dispatch.deadline` in ADP-1 (§4.2, V-13) and G-11 in ADP-2; 7 vectors; the crate checks `deadline` under V-13 and claims ADP-1 1.2.0 under Unreleased. | ADP-1 1.2.0, ADP-2 2.1.0 |
 | 2026-11-29 | #56 | Proposal | ADP-A-013 Q3: the maintainer ruled the optional sentence (whether a runtime that stops work at a deadline writes `x-adp-finished-at`) stays out. Recorded next to the Q3 answer. | — |
 | 2026-11-29 | #55 | Proposal | Decisions recorded on ADP-A-012 to ADP-A-015: each ACCEPTED as written, with the maintainer's answers to its questions. | — |
 | 2026-11-29 | #54 | Proposal | ADP-A-015 drafted: a signed single-holder role binding for ADP-2 (G-12, G-13), handover order, runtime duties. Labelled `security`. | — |
