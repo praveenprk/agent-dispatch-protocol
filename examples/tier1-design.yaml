@@ -79,7 +79,7 @@ work_items:
 exit:
   - "all seven refund decisions and their test notes are recorded"
   - "the refund implementation order follows its dependencies"
-  - "xfail_baseline.txt unchanged"
+  - "the refund-flow test file is unchanged"
   - "no unrelated service, specification, test, or implementation file is modified"
   - "the design contains no unrelated database-specific terms"
 
