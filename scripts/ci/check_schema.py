@@ -4,6 +4,7 @@ examples/*.yaml validates against schema/dispatch.schema.json.
 Usage: python3 scripts/ci/check_schema.py      (from the repo root)
 Needs: jsonschema, pyyaml. Exit: 0 pass, 1 any failure. Quiet on success.
 """
+
 import json
 import sys
 from pathlib import Path
@@ -13,10 +14,12 @@ from jsonschema import Draft202012Validator
 
 failed = False
 
+
 def fail(msg):
     global failed
     failed = True
     print(msg, file=sys.stderr)
+
 
 schemas = {}
 for path in sorted(Path("schema").glob("*.json")):
@@ -24,7 +27,7 @@ for path in sorted(Path("schema").glob("*.json")):
     schemas[path.name] = schema
     try:
         Draft202012Validator.check_schema(schema)
-    except Exception as e:  # SchemaError
+    except Exception as e:  # SchemaError  # noqa: BLE001
         fail(f"{path}: metaschema: {e.message if hasattr(e, 'message') else e}")
 
 dispatch = Draft202012Validator(schemas["dispatch.schema.json"])

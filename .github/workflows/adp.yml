@@ -83,6 +83,24 @@ jobs:
       - run: sh scripts/ci/test python
       - run: python scripts/ci/check_defects.py "${{ github.event.pull_request.base.sha || github.event.before }}"
 
+  lint:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet ruff
+      - run: sudo apt-get update && sudo apt-get install --yes shellcheck
+      - name: ShellCheck
+        run: |
+          shell_scripts=$( { git ls-files | xargs grep -l -E '^#!.*(ba|z)?sh'; git ls-files '*.sh'; } | grep -v '^scripts/hooks/' | sort -u )
+          shellcheck $shell_scripts
+          # SC2034 and SC2016 findings in the protected hooks wait for a governor edit.
+          shellcheck -e SC2034,SC2016 scripts/hooks/commit-msg scripts/hooks/install scripts/hooks/pre-push scripts/hooks/test
+      - run: ruff check scripts/ci/*.py
+      - run: ruff format --check scripts/ci/*.py
+
   implementation:
     runs-on: ubuntu-24.04
     defaults:

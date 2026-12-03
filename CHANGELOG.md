@@ -11,6 +11,10 @@ repository since its first commit. Newest first.
   the version on `main`.
 - **Status:** every document is a Draft. Releases are marked pre-release.
 
+## Unreleased
+
+- Add ShellCheck and Ruff checks to CI; Rust formatting and Clippy checks were already enabled.
+
 ## Latest
 
 | Document | Version | Tag |
@@ -77,6 +81,7 @@ dates on `main`.
 
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
+| 2026-12-03 | — | CI | Run ShellCheck and Ruff in CI; Rust formatting and Clippy checks were already enabled. | — |
 | 2026-12-02 | — | Apply | ADP-A-016: security considerations added to both specifications. | ADP-1 1.2.3, ADP-2 2.2.1 |
 | 2026-12-02 | #67 | Defects | ADP-D-026 filed: ADP-2 §6 says "Two pure functions" and names three (validate, validate_record, validate_binding). | — |
 | 2026-12-02 | #66 | Docs | Repository history rows added for #41 to #56. | — |

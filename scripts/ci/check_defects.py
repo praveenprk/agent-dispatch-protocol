@@ -9,6 +9,7 @@ Usage: python3 scripts/ci/check_defects.py BASE [FILE]   (from the repo root;
        FILE defaults to DEFECTS.md, the version compared against BASE)
 Needs: git. Exit: 0 pass, 1 any violation, 2 usage. Quiet on success.
 """
+
 import re
 import subprocess
 import sys
@@ -36,7 +37,7 @@ def parse(text):
             continue
         if cur is None:
             continue
-        if line.startswith("#") or line.startswith("---"):
+        if line.startswith(("#", "---")):
             cur = field = None
             continue
         if not line.strip():
@@ -63,16 +64,31 @@ def main():
     # branch-creating push gives) would otherwise read as an empty register
     # and skip the append-only checks. A BASE that resolves but has no
     # DEFECTS.md is a real empty register.
-    resolved = subprocess.run(["git", "rev-parse", "--verify", "--quiet", f"{base}^{{commit}}"],
-                              capture_output=True, text=True)
+    resolved = subprocess.run(
+        ["git", "rev-parse", "--verify", "--quiet", f"{base}^{{commit}}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
     if resolved.returncode != 0 or set(base) == {"0"}:
-        print(f"check_defects.py: cannot resolve BASE {base!r} to a commit", file=sys.stderr)
+        print(
+            f"check_defects.py: cannot resolve BASE {base!r} to a commit",
+            file=sys.stderr,
+        )
         return 2
 
-    old = subprocess.run(["git", "show", f"{base}:DEFECTS.md"],
-                         capture_output=True, text=True)
+    old = subprocess.run(
+        ["git", "show", f"{base}:DEFECTS.md"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
     old_order, old_entries = parse(old.stdout) if old.returncode == 0 else ([], {})
-    new_order, new_entries = parse(Path(sys.argv[2] if len(sys.argv) == 3 else "DEFECTS.md").read_text(encoding="utf-8"))
+    new_order, new_entries = parse(
+        Path(sys.argv[2] if len(sys.argv) == 3 else "DEFECTS.md").read_text(
+            encoding="utf-8"
+        )
+    )
 
     dupes = sorted({i for i in new_order if new_order.count(i) > 1})
     if dupes:
@@ -80,8 +96,10 @@ def main():
 
     expected = [f"ADP-D-{n:03d}" for n in range(1, len(set(new_order)) + 1)]
     if sorted(set(new_order)) != expected:
-        errors.append("IDs are not a gapless sequence from ADP-D-001 "
-                      f"(found {', '.join(sorted(set(new_order)))})")
+        errors.append(
+            "IDs are not a gapless sequence from ADP-D-001 "
+            f"(found {', '.join(sorted(set(new_order)))})"
+        )
 
     for i in old_order:
         if i not in new_entries:
