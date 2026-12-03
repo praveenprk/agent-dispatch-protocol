@@ -344,8 +344,17 @@ Does        : The example IGNOREs `docs/VIOLATIONS.md` (line 22), but
 Evidence    : At 49bf19f6297e3bbf3d694dc49e7758080e255ee9:
               `grep -nE 'VIOLATIONS.md|^produce:|path: "contextos' examples/tier3-impl.yaml` → lines 22, 24, 25, 36
 Severity    : LOW
-Status      : OPEN
-Resolved by : —
+Status      : RESOLVED
+Resolved by : ADP-A-014, f67e62b
+Notes       : The contradiction the entry describes is gone. The
+              tier 3 example no longer has an exit condition that
+              requires `docs/VIOLATIONS.md` to be updated: commit
+              f67e62b (ADP-A-014, the INFORMATIVE step) replaced
+              it with "the orders service records the completed
+              refund in the same change". The example still IGNOREs
+              `docs/VIOLATIONS.md` and still does not produce it,
+              and no exit condition requires it. Evidence above
+              stays as filed (ADP-0 §4.5).
 
 ### ADP-D-016
 Artifact    : Informative — examples/tier2-test.yaml, examples/tier3-impl.yaml
