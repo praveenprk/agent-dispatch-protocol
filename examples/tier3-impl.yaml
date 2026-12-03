@@ -17,7 +17,7 @@ context:
       sections: ["§5 INV-001-16"]
     - path: "docs/design/refund-flow-contract.md"
       sections: ["Seam 4"]
-    - path: "tests/spec/test_spec_001.py"
+    - path: "tests/spec/test_spec_001_refund_flow.py"
   ignore:
     - "docs/rfcs/*"
     - "docs/VIOLATIONS.md"

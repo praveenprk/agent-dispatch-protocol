@@ -18,7 +18,7 @@ context:
     - "tests/spec/test_spec_001.py"
 
 produce:
-  - path: "tests/spec/test_spec_001_destructive_ops.py"
+  - path: "tests/spec/test_spec_001_refund_flow.py"
     action: "create"
 
 work_items:
