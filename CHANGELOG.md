@@ -70,7 +70,7 @@ Details per release: [impl/rust/CHANGELOG.md](impl/rust/CHANGELOG.md).
 
 | Crate | Date | Implements | Change | PR |
 |-------|------|------------|--------|----|
-| 0.1.0 | 2026-11-26 | ADP-1 1.1.1 | First release: `v1::validate_dispatch` and `v1::validate_report`, every V and R rule, all 68 ADP-1 vectors with the exact rule. | #29 |
+| 0.1.0 | 2026-11-28 | ADP-1 1.1.1 | First release: `v1::validate_dispatch` and `v1::validate_report`, every V and R rule, all 68 ADP-1 vectors with the exact rule. | #29 |
 
 ---
 
