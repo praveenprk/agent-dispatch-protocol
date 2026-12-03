@@ -569,3 +569,46 @@ Notes       : Internal inconsistency in normative text (ADP-0 §4.4).
               ADP-A-015 C6 adds the third function and changes no
               other §6 sentence, so applying the proposal as
               written leaves the count at two.
+
+### ADP-D-027
+Artifact    : Normative — conformance/adp-1/V-09/pass-unknown-fields-higher-minor.json,
+              conformance/adp-1/R-10/pass-unknown-fields-higher-minor.json,
+              conformance/adp-1/V-12/fail-bad-key-higher-minor.json
+Says        : spec/ADP-1.md §7.3, lines 462–465: "When the minor version
+              in `adp_version` is higher than every minor version the
+              validator implements, the validator MUST ignore fields it
+              does not know, at every level, instead of applying V-09
+              and R-10." V-09 (line 435) and R-10 (line 454) reject
+              unknown fields in every version otherwise.
+Does        : All three vectors declare `"adp_version": "1.2.0"` with
+              `target.since` "1.1.0", and the two pass vectors expect an
+              envelope carrying unknown fields to pass. ADP-1 is now at
+              minor 2 (header Version 1.2.3, spec/ADP-1.md line 7;
+              Revision Log row 1.2.0, ADP-A-012, lines 608, 611), so
+              1.2.0 is no longer a minor version higher than what a
+              validator implements: §7.3 does not apply and V-09 / R-10
+              require rejecting those envelopes, so the vectors'
+              expected verdicts are wrong.
+Evidence    : At c992ae6:
+              `grep -n '"adp_version"' conformance/adp-1/V-09/pass-unknown-fields-higher-minor.json conformance/adp-1/R-10/pass-unknown-fields-higher-minor.json conformance/adp-1/V-12/fail-bad-key-higher-minor.json`
+              → line 14 in each ("1.2.0")
+              `grep -n '"since"' conformance/adp-1/V-09/pass-unknown-fields-higher-minor.json conformance/adp-1/R-10/pass-unknown-fields-higher-minor.json conformance/adp-1/V-12/fail-bad-key-higher-minor.json`
+              → line 5 in each ("1.1.0")
+              `grep -n '^| \*\*Version' spec/ADP-1.md` → line 7: 1.2.3
+              `grep -n 'higher than every minor' spec/ADP-1.md` → line 463
+              `grep -n 'IMPLEMENTED_MINOR: &str\|SPEC_VERSION: &str' impl/rust/src/v1.rs`
+              → line 14 ("1.2.0") and line 28 ("1"); v1.rs line 338 sets
+              ignore_unknown only when the envelope minor is greater
+              than IMPLEMENTED_MINOR, so the crate treats 1.2.0 as a
+              higher minor and ignores unknown fields — that is why it
+              passes these vectors.
+Severity    : CRITICAL
+Status      : OPEN
+Resolved by : —
+Notes       : Implementation-class consequence: impl/rust/src/v1.rs
+              `SPEC_VERSION` is "1.2.0" while `IMPLEMENTED_MINOR` is
+              "1", so the crate accepts non-conformant envelopes.
+              Suggested fix for a proposal: the vectors declare a minor
+              no ADP-1 version will reach (e.g. "1.999.0") and the crate
+              sets IMPLEMENTED_MINOR to "2"; the R-10 and V-12 vectors
+              move with it.
