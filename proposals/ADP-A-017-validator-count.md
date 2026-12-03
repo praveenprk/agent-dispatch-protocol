@@ -104,3 +104,5 @@ None; no vector, schema or verdict changes.
 ---
 
 ## Decision
+
+ACCEPTED 2026-12-03 by the maintainer (ADP-0 §5.3). Apply as written.
