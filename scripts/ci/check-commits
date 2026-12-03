@@ -13,7 +13,8 @@
 #                    itself (committer noreply@github.com), one per line.
 #                    A commit authored by Dependabot, listed there, whose
 #                    subject has Dependabot's version-bump shape needs no
-#                    anchor (eng-principles ENG-DEC-021, as hooks/check-pr).
+#                    anchor. A shortened subject is accepted when the body
+#                    names the dependency with a from/to pair (ENG-DEC-021).
 # Substrate: POSIX sh, git, mktemp. Exit: 0 all accepted, 1 any refused,
 # 2 usage or a range that does not resolve.
 # Quiet on success.
@@ -50,12 +51,23 @@ hooks=$(cd "$(dirname "$0")/../hooks" && pwd -P) || exit 2
 dependabot_email='49699333+dependabot[bot]@users.noreply.github.com'
 types=$(grep -v '^#' "$hooks/types" | grep . | paste -sd'|' -)
 bump="^($types)(\([A-Za-z0-9_./-]+\))?: ([Bb]ump [^ ]+ from [^ ]+ to [^ ]+|[Bb]ump the [^ ]+ group( across [0-9]+ directories)? with [0-9]+ updates?|[Uu]pdate [^ ]+ requirement from [^ ]+ to [^ ]+)( in [^ ]+)?$"
+short_bump="^($types)(\([A-Za-z0-9_./-]+\))?: [Bb]ump [^ ]+$"
 
 dependabot_bump() { # dependabot_bump <full sha>
     [ -n "${ADP_SIGNED_FILE:-}" ] &&
         [ "$(git log -1 --format=%ae "$1")" = "$dependabot_email" ] &&
         grep -qx "$1" "$ADP_SIGNED_FILE" &&
-        git log -1 --format=%s "$1" | grep -qE "$bump"
+        {
+            subject=$(git log -1 --format=%s "$1")
+            printf '%s\n' "$subject" | grep -qE "$bump" ||
+                {
+                    printf '%s\n' "$subject" | grep -qE "$short_bump" || return 1
+                    name=$(printf '%s\n' "$subject" | sed 's/.* //')
+                    git log -1 --format=%B "$1" |
+                        grep -E '^Bumps \[[^]]+\]\([^ )]+\) from [^ ]+ to [^ ]+\.?$' |
+                        grep -Fq "Bumps [$name]("
+                }
+        }
 }
 msg=$(mktemp) || exit 2
 trap 'rm -f "$msg"' EXIT INT TERM
