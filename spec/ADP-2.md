@@ -7,7 +7,7 @@
 | **Version**  | 2.2.2                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
-| **Date**     | 2026-12-02                              |
+| **Date**     | 2026-12-04                              |
 
 ---
 
@@ -437,6 +437,6 @@ human's view of the work.
 | 2026-12-01 | 2.2.0. Role binding (§4.4), G-12, G-13,           |
 |            | validate_binding and runtime duties for roles     |
 |            | (§6). ADP-A-015.                                  |
-| 2026-12-04 | 2.2.2. §6 validator count corrected. ADP-A-017.  |
 | 2026-12-02 | 2.2.1. §7 Security Considerations added.          |
 |            | Editorial. ADP-A-016.                            |
+| 2026-12-04 | 2.2.2. §6 validator count corrected. ADP-A-017.    |
