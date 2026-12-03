@@ -569,8 +569,8 @@ Evidence    : At 98c8e8ae1121994589d06210882da7e330c40e45:
               → line 310; `grep -cE '^ +- `validate' spec/ADP-2.md`
               → 3
 Severity    : HIGH
-Status      : OPEN
-Resolved by : —
+Status      : RESOLVED
+Resolved by : ADP-A-017, cd484f5
 Notes       : Internal inconsistency in normative text (ADP-0 §4.4).
               ADP-A-015 C6 adds the third function and changes no
               other §6 sentence, so applying the proposal as
