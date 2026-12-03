@@ -367,8 +367,14 @@ Does        : tier2 produces `tests/spec/test_spec_027_destructive_ops.py`
 Evidence    : At 49bf19f6297e3bbf3d694dc49e7758080e255ee9:
               `grep -n 'test_spec_027' examples/tier2-test.yaml examples/tier3-impl.yaml`
 Severity    : LOW
-Status      : OPEN
-Resolved by : —
+Status      : RESOLVED
+Resolved by : ADP-D-016 fix, 85e8972
+Notes       : The tier 3 example now reads the test file that the
+              tier 2 example produces:
+              `tests/spec/test_spec_001_refund_flow.py`. The numbers
+              in Says, Does and Evidence (027) are from before ADP-A-014
+              renumbered the examples to 001 and gave them neutral
+              names; the evidence stays as filed (ADP-0 §4.5).
 
 ### ADP-D-017
 Artifact    : Informative — README.md "Project Structure"
