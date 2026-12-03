@@ -4,10 +4,10 @@
 |--------------|-----------------------------------------|
 | **ID**       | ADP-2                                   |
 | **Title**    | Dispatch Authority                      |
-| **Version**  | 2.2.1                                   |
+| **Version**  | 2.2.2                                   |
 | **Status**   | Draft                                   |
 | **License**  | Apache 2.0                              |
-| **Date**     | 2026-12-02                              |
+| **Date**     | 2026-12-04                              |
 
 ---
 
@@ -307,7 +307,7 @@ step 4, and before step 4 its role acts are refused.
 
 ## 6. Validation and enforcement
 
-- **Validators.** Two pure functions, like ADP-1 §7:
+- **Validators.** Three pure functions, like ADP-1 §7:
   - `validate(dispatch, grant_chain)` checks G-1 to G-7, G-10 and G-11.
     `grant_chain` is the grant the dispatch lists and its ancestors.
   - `validate_record(record)` checks G-9 and the record format (§4.3).
@@ -439,3 +439,4 @@ human's view of the work.
 |            | (§6). ADP-A-015.                                  |
 | 2026-12-02 | 2.2.1. §7 Security Considerations added.          |
 |            | Editorial. ADP-A-016.                            |
+| 2026-12-04 | 2.2.2. §6 validator count corrected. ADP-A-017.    |

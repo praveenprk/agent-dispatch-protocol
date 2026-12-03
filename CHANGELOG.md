@@ -21,7 +21,7 @@ repository since its first commit. Newest first.
 |----------|---------|-----|
 | ADP-0 Governance | 1.3.0 | `adp-0/v1.3.0` |
 | ADP-1 Agent Dispatch Protocol | 1.2.3 | `adp-1/v1.2.3` (when released) |
-| ADP-2 Dispatch Authority | 2.2.1 | `adp-2/v2.2.1` (when released) |
+| ADP-2 Dispatch Authority | 2.2.2 | `adp-2/v2.2.2` (when released) |
 | Rust crate `adp` | 0.1.0 | `adp-v0.1.0` |
 
 ---
@@ -44,6 +44,7 @@ repository since its first commit. Newest first.
 
 | Version | Date | Bump | Change | Upgrade impact | Defects closed | Proposal | PR |
 |---------|------|------|--------|----------------|----------------|----------|----|
+| 2.2.2 | 2026-12-04 | Patch | §6 validator count corrected. | None | — | ADP-A-017 | — |
 | 2.2.1 | 2026-12-02 | Patch | §7 Security Considerations added. Editorial. | None | — | ADP-A-016 | — |
 | 2.2.0 | 2026-12-01 | Minor | Role binding (§4.4): a single-holder role passes between sessions only by a human-signed binding that supersedes the current one (G-12, G-13). Runtime fencing and signature verification (§6). | None | — | ADP-A-015 | #54, #65 |
 | 2.1.0 | 2026-11-29 | Minor | New G-11: a dispatch deadline is no later than the grant's `expires_at`, compared as instants. The runtime enforces it. | None. | — | ADP-A-012 | #47, #57 |
@@ -81,6 +82,7 @@ dates on `main`.
 
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
+| 2026-12-04 | — | Apply | ADP-A-017 applied: ADP-2 §6 says three pure functions (validate, validate_record, validate_binding). | ADP-2 2.2.2 |
 | 2026-12-03 | — | CI | Run ShellCheck and Ruff in CI; Rust formatting and Clippy checks were already enabled. | — |
 | 2026-12-02 | — | Apply | ADP-A-016: security considerations added to both specifications. | ADP-1 1.2.3, ADP-2 2.2.1 |
 | 2026-12-02 | #67 | Defects | ADP-D-026 filed: ADP-2 §6 says "Two pure functions" and names three (validate, validate_record, validate_binding). | — |
