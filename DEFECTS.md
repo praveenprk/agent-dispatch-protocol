@@ -327,11 +327,17 @@ Evidence    : At 49bf19f6297e3bbf3d694dc49e7758080e255ee9:
               `grep -nE 'test_spec_0\*|test_spec_027_destructive_ops' examples/tier2-test.yaml`
               `python3 -c "import fnmatch;print(fnmatch.fnmatch('tests/spec/test_spec_027_destructive_ops.py','tests/spec/test_spec_0*.py'))"` → True
 Severity    : LOW
-Status      : OPEN
-Resolved by : —
+Status      : RESOLVED
+Resolved by : ADP-D-014 fix, 821a1d4
 Notes       : ADP-1 does not define the glob semantics of IGNORE
               patterns; `fnmatch` is used here as the evidence
-              interpretation.
+              interpretation. Commit 821a1d4 narrowed the IGNORE
+              entry to the single file
+              `tests/spec/test_spec_001.py`, which no longer matches
+              the produced
+              `tests/spec/test_spec_001_refund_flow.py`. The 027
+              numbers above are from before ADP-A-014 renumbered the
+              examples; the evidence stays as filed (ADP-0 §4.5).
 
 ### ADP-D-015
 Artifact    : Informative — examples/tier3-impl.yaml
