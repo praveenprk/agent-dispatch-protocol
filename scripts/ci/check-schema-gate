@@ -14,7 +14,10 @@
 
 set -u
 
-[ $# -ge 1 ] || { printf 'usage: check-schema-gate BASE [HEAD]\n' >&2; exit 2; }
+[ $# -ge 1 ] || {
+    printf 'usage: check-schema-gate BASE [HEAD]\n' >&2
+    exit 2
+}
 base=$1
 head=${2:-HEAD}
 root=$(git rev-parse --show-toplevel) || exit 2
@@ -25,14 +28,20 @@ root=$(git rev-parse --show-toplevel) || exit 2
 for ref in "$base" "$head"; do
     case $ref in
         '' | *[!0]*) ;;
-        *) printf '%s: %s is the all-zero SHA: no range to check\n' "$(basename "$0")" "$ref" >&2; exit 2 ;;
+        *)
+            printf '%s: %s is the all-zero SHA: no range to check\n' "$(basename "$0")" "$ref" >&2
+            exit 2
+            ;;
     esac
-    git rev-parse --verify --quiet "$ref^{commit}" >/dev/null ||
-        { printf '%s: cannot resolve %s to a commit\n' "$(basename "$0")" "${ref:-(empty)}" >&2; exit 2; }
+    git rev-parse --verify --quiet "$ref^{commit}" > /dev/null ||
+        {
+            printf '%s: cannot resolve %s to a commit\n' "$(basename "$0")" "${ref:-(empty)}" >&2
+            exit 2
+        }
 done
 commits=$(git rev-list --no-merges --reverse "$base..$head") || exit 2
 
-accepted() {   # accepted ADP-A-NNN -> 0 if a proposal file records ACCEPTED
+accepted() { # accepted ADP-A-NNN -> 0 if a proposal file records ACCEPTED
     for f in "$root"/proposals/"$1"-*.md; do
         [ -f "$f" ] || continue
         awk '
@@ -51,7 +60,10 @@ for c in $commits; do
     subject=$(git log -1 --format=%s "$c")
     ok=no
     for p in $(printf '%s\n' "$subject" | tr -cs 'A-Z0-9-' '\n' | grep -E '^ADP-A-[0-9]+$'); do
-        accepted "$p" && { ok=yes; break; }
+        accepted "$p" && {
+            ok=yes
+            break
+        }
     done
     if [ "$ok" = no ]; then
         printf '%s %s\n  changes schema/ without an ACCEPTED ADP-A proposal anchor (ADP-0 §5.4)\n' \

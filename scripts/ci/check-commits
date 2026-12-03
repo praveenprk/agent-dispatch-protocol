@@ -21,7 +21,10 @@
 
 set -u
 
-[ $# -ge 1 ] || { printf 'usage: check-commits BASE [HEAD]\n' >&2; exit 2; }
+[ $# -ge 1 ] || {
+    printf 'usage: check-commits BASE [HEAD]\n' >&2
+    exit 2
+}
 base=$1
 head=${2:-HEAD}
 
@@ -31,15 +34,24 @@ head=${2:-HEAD}
 for ref in "$base" "$head"; do
     case $ref in
         '' | *[!0]*) ;;
-        *) printf '%s: %s is the all-zero SHA: no range to check\n' "$(basename "$0")" "$ref" >&2; exit 2 ;;
+        *)
+            printf '%s: %s is the all-zero SHA: no range to check\n' "$(basename "$0")" "$ref" >&2
+            exit 2
+            ;;
     esac
-    git rev-parse --verify --quiet "$ref^{commit}" >/dev/null ||
-        { printf '%s: cannot resolve %s to a commit\n' "$(basename "$0")" "${ref:-(empty)}" >&2; exit 2; }
+    git rev-parse --verify --quiet "$ref^{commit}" > /dev/null ||
+        {
+            printf '%s: cannot resolve %s to a commit\n' "$(basename "$0")" "${ref:-(empty)}" >&2
+            exit 2
+        }
 done
 landed=${ADP_LANDED:-}
 if [ -n "$landed" ]; then
-    git rev-parse --verify --quiet "$landed^{commit}" >/dev/null ||
-        { printf '%s: ADP_LANDED is not a commit: %s\n' "$(basename "$0")" "$landed" >&2; exit 2; }
+    git rev-parse --verify --quiet "$landed^{commit}" > /dev/null ||
+        {
+            printf '%s: ADP_LANDED is not a commit: %s\n' "$(basename "$0")" "$landed" >&2
+            exit 2
+        }
     set -- "^$landed"
 else
     set --
