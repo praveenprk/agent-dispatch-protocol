@@ -48,9 +48,9 @@ f_badst=$(copy badst);   sed -i.bak '/^### ADP-D-001$/,/^Status/s/^Status      :
 # IDs relative to the register's last entry, so filing a defect never
 # turns a case into a duplicate-ID refusal.
 last=$(sed -n 's/^### ADP-D-\([0-9][0-9]*\)$/\1/p' DEFECTS.md | tail -n 1)
-# shellcheck disable=SC3052
-# 10#: IDs are zero-padded; without it bash reads 026 as octal.
-id() { printf 'ADP-D-%03d' "$((10#$last + $1))"; }
+# expr, not $((...)): IDs are zero-padded and $((026)) is octal in some shells.
+# shellcheck disable=SC2003
+id() { printf 'ADP-D-%03d' "$(expr "$last" + "$1")"; }
 f_good=$(copy good);     entry "$(id 1)" LOW    >> "$f_good"
 f_gap=$(copy gap);       entry "$(id 2)" LOW    >> "$f_gap"
 f_dup=$(copy dup);       entry "$(id 0)" LOW    >> "$f_dup"
