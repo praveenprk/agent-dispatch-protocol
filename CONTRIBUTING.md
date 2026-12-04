@@ -48,6 +48,7 @@ python scripts/ci/check_defects.py "$BASE"
 shell_scripts=$( { git ls-files | xargs grep -l -E '^#!.*(ba|z)?sh'; git ls-files '*.sh'; } | grep -v '^scripts/hooks/' | sort -u )
 shellcheck $shell_scripts
 shellcheck -e SC2034,SC2016 scripts/hooks/commit-msg scripts/hooks/install scripts/hooks/pre-push scripts/hooks/test
+shfmt -d -i 4 -ci -sr $shell_scripts
 ruff check scripts/ci/*.py
 ruff format --check scripts/ci/*.py
 cd impl/rust && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked && cargo doc --locked --no-deps
