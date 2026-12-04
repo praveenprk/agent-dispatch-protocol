@@ -9,9 +9,9 @@
     "V-09"
   ],
   "expect": "pass",
-  "description": "Dispatch at 1.2.0, a minor version above 1.1, with unknown fields at two levels; §7.3 says they are ignored.",
+  "description": "Dispatch at 1.999.0, a minor version above every implemented minor, with unknown fields at two levels; §7.3 says they are ignored.",
   "input": {
-    "adp_version": "1.2.0",
+    "adp_version": "1.999.0",
     "dispatch": {
       "agent": "impl-agent",
       "anchor": [

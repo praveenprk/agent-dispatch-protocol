@@ -9,9 +9,9 @@
     "V-12"
   ],
   "expect": "fail",
-  "description": "Dispatch at 1.2.0 whose metadata key x-Acme-thing does not have the §3.5 form; §7.3 applies §3.5 in every version.",
+  "description": "Dispatch at 1.999.0 whose metadata key x-Acme-thing does not have the §3.5 form; §7.3 applies §3.5 in every version.",
   "input": {
-    "adp_version": "1.2.0",
+    "adp_version": "1.999.0",
     "dispatch": {
       "agent": "impl-agent",
       "anchor": [
