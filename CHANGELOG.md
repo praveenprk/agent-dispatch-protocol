@@ -13,7 +13,7 @@ repository since its first commit. Newest first.
 
 ## Unreleased
 
-- Cover shortened Dependabot subjects and matching body package names in `check-commits` (ADP-1).
+- Add tests in `scripts/ci/test` for the existing shortened Dependabot subject path and matching body package names.
 - Add ShellCheck and Ruff checks to CI; Rust formatting and Clippy checks were already enabled.
 
 ## Latest

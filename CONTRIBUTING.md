@@ -36,7 +36,7 @@ elsewhere, and this file does not repeat them:
 The same scripts CI runs (`.github/workflows/adp.yml`):
 
 ```sh
-python -m pip install jsonschema==4.26.0 pyyaml==6.0.3
+python -m pip install jsonschema==4.26.0 pyyaml==6.0.3 shfmt-py==3.12.0.2
 BASE=$(git merge-base origin/main HEAD)
 sh scripts/hooks/test
 sh scripts/ci/check-commits "$BASE" HEAD
