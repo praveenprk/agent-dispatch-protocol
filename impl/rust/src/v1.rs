@@ -25,7 +25,7 @@ pub const TIMING_FINISHED_AT: &str = "x-adp-finished-at";
 /// The minor version of ADP-1 this module implements. Fields unknown at
 /// this minor version are ignored only when an envelope declares a higher
 /// one (ADP-1 §7.3).
-const IMPLEMENTED_MINOR: &str = "1";
+const IMPLEMENTED_MINOR: &str = "2";
 
 /// The 10 keywords of ADP-1 §3.1–§3.4.
 const KEYWORDS: [&str; 10] = [
