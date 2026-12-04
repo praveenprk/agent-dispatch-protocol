@@ -52,7 +52,7 @@ required by ADP-1 §7.3 at every level.
 
 | Document | Bump | Reason |
 |----------|------|--------|
-| ADP-1 | Patch | Erratum: vectors and implementation are brought into agreement with existing §7.3 requirements, per ADP-0 §6 and §7 |
+| ADP-1 | Patch (1.2.4 from 1.2.3) | Erratum: vectors and implementation are brought into agreement with existing §7.3 requirements, per ADP-0 §6 and §7 |
 
 ## Conformance impact
 

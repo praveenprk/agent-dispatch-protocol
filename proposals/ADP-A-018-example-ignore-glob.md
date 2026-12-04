@@ -5,7 +5,7 @@
 | **ID**      | ADP-A-018                             |
 | **Target**  | Informative `examples/tier2-test.yaml` |
 | **Resolves**| ADP-D-014                             |
-| **Bump**    | None                                  |
+| **Bump**    | ADP-1 Patch                           |
 | **Author**  | Contributor (agent-drafted, ADP-0 §8) |
 | **Drafted** | 2026-12-05                            |
 
@@ -19,7 +19,7 @@ IGNORE glob no longer matches its own produced test file.
 | Area | Effect when applied |
 |------|---------------------|
 | `examples/tier2-test.yaml` | The IGNORE entry names only `tests/spec/test_spec_001.py`, not the produced `test_spec_001_refund_flow.py` |
-| Version impact | None; this is an informative artifact |
+| Version impact | ADP-1 takes patch 1.2.4 |
 | Conformance | None |
 
 ## Anchor
@@ -43,7 +43,8 @@ This proposal records the correction already present in
 
 ## Version impact
 
-None. The changed artifact is informative.
+ADP-1 takes patch 1.2.4 from 1.2.3, per ADP-0 §6 and §7: the example
+is corrected to agree with ADP-1 §3.2.
 
 ## Conformance impact
 
@@ -58,7 +59,9 @@ None.
 
 ## Application (if ACCEPTED), per ADP-0 §5.4
 
-The informative correction is already present. Register ADP-D-014 as
-resolved with this proposal and the commit applying the proposal.
+1. **INFORMATIVE:** the correction is already present in
+   `examples/tier2-test.yaml`.
+2. **REGISTER:** resolve ADP-D-014 with this proposal and the commit
+   applying the proposal.
 
 ## Decision
