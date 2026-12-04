@@ -615,12 +615,14 @@ Evidence    : At c992ae6:
               higher minor and ignores unknown fields — that is why it
               passes these vectors.
 Severity    : CRITICAL
-Status      : OPEN
-Resolved by : —
+Status      : RESOLVED
+Resolved by : ADP-D-027 follow-up, merge commits 4401bd8d0b005fc34c542eafee5c1b135b6b440d and cc64447ebd3224e04ce05878d29cc11492073b01
 Notes       : Implementation-class consequence: impl/rust/src/v1.rs
               `SPEC_VERSION` is "1.2.0" while `IMPLEMENTED_MINOR` is
               "1", so the crate accepts non-conformant envelopes.
               Suggested fix for a proposal: the vectors declare a minor
               no ADP-1 version will reach (e.g. "1.999.0") and the crate
-              sets IMPLEMENTED_MINOR to "2"; the R-10 and V-12 vectors
-              move with it.
+              sets `IMPLEMENTED_MINOR` to "2"; the R-10 and V-12 vectors
+              move with it. Resolved by #92 (higher-minor vectors)
+              and #93 (`IMPLEMENTED_MINOR` set to "2"); the Rust test
+              pins the boundary at 1.2.0 / 1.3.0.
