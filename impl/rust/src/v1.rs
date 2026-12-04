@@ -666,7 +666,7 @@ fn child(at: &str, key: &str) -> String {
 mod tests {
     use super::{
         TIMING_FINISHED_AT, TIMING_ISSUED_AT, TIMING_STARTED_AT, child, deadline_ok,
-        is_metadata_key, is_tier, is_utc_date_time,
+        is_metadata_key, is_tier, is_utc_date_time, validate_dispatch,
     };
     use serde_json::json;
 
@@ -757,5 +757,22 @@ mod tests {
     fn pointer_escapes() {
         assert_eq!(child("", "a/b~c"), "/a~1b~0c");
         assert_eq!(child("/dispatch", "extra"), "/dispatch/extra");
+    }
+
+    #[test]
+    fn unknown_top_level_field_depends_on_implemented_minor_boundary() {
+        let mut envelope = json!({
+            "adp_version": "1.2.0",
+            "dispatch": { "agent": "agent", "anchor": ["ADP-D-027"] },
+            "context": { "read": [{ "path": "spec/ADP-1.md" }] },
+            "produce": [{ "path": "impl/rust/src/v1.rs" }],
+            "exit": ["tests pass"],
+            "report": ["result"]
+        });
+        envelope["unknown"] = json!("ignored only above implemented minor");
+        assert!(!validate_dispatch(&envelope).is_valid());
+
+        envelope["adp_version"] = json!("1.3.0");
+        assert!(validate_dispatch(&envelope).is_valid());
     }
 }
