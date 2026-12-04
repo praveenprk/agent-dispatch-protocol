@@ -770,6 +770,7 @@ mod tests {
             "report": ["result"]
         });
         envelope["unknown"] = json!("ignored only above implemented minor");
+        envelope["dispatch"]["unknown"] = json!("nested unknown field");
         assert!(!validate_dispatch(&envelope).is_valid());
 
         envelope["adp_version"] = json!("1.3.0");
