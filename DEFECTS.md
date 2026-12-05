@@ -328,7 +328,7 @@ Evidence    : At 49bf19f6297e3bbf3d694dc49e7758080e255ee9:
               `python3 -c "import fnmatch;print(fnmatch.fnmatch('tests/spec/test_spec_027_destructive_ops.py','tests/spec/test_spec_0*.py'))"` → True
 Severity    : LOW
 Status      : RESOLVED
-Resolved by : ADP-D-014 fix, 821a1d4
+Resolved by : ADP-A-018 and commit a582c08
 Notes       : ADP-1 does not define the glob semantics of IGNORE
               patterns; `fnmatch` is used here as the evidence
               interpretation. Commit 821a1d4 narrowed the IGNORE
@@ -615,12 +615,12 @@ Evidence    : At c992ae6:
               higher minor and ignores unknown fields — that is why it
               passes these vectors.
 Severity    : CRITICAL
-Status      : OPEN
-Resolved by : —
+Status      : RESOLVED
+Resolved by : ADP-A-019 and commit a582c08
 Notes       : Implementation-class consequence: impl/rust/src/v1.rs
               `SPEC_VERSION` is "1.2.0" while `IMPLEMENTED_MINOR` is
               "1", so the crate accepts non-conformant envelopes.
-              Suggested fix for a proposal: the vectors declare a minor
-              no ADP-1 version will reach (e.g. "1.999.0") and the crate
-              sets IMPLEMENTED_MINOR to "2"; the R-10 and V-12 vectors
-              move with it.
+               ADP-A-019 records the erratum. The vectors moved to
+               "1.999.0" in #92, `IMPLEMENTED_MINOR` was set to "2" in
+               #93, and the Rust test pins the boundary at 1.2.0 / 1.3.0,
+               including nested unknown fields.
