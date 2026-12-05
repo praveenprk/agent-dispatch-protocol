@@ -36,7 +36,7 @@ elsewhere, and this file does not repeat them:
 The same scripts CI runs (`.github/workflows/adp.yml`):
 
 ```sh
-python -m pip install jsonschema==4.26.0 pyyaml==6.0.3
+python -m pip install jsonschema==4.26.0 pyyaml==6.0.3 shfmt-py==3.12.0.2
 BASE=$(git merge-base origin/main HEAD)
 sh scripts/hooks/test
 sh scripts/ci/check-commits "$BASE" HEAD
@@ -48,6 +48,7 @@ python scripts/ci/check_defects.py "$BASE"
 shell_scripts=$( { git ls-files | xargs grep -l -E '^#!.*(ba|z)?sh'; git ls-files '*.sh'; } | grep -v '^scripts/hooks/' | sort -u )
 shellcheck $shell_scripts
 shellcheck -e SC2034,SC2016 scripts/hooks/commit-msg scripts/hooks/install scripts/hooks/pre-push scripts/hooks/test
+shfmt -d -i 4 -ci -sr $shell_scripts
 ruff check scripts/ci/*.py
 ruff format --check scripts/ci/*.py
 cd impl/rust && cargo fmt --check && cargo clippy --locked --all-targets -- -D warnings && cargo test --locked && cargo doc --locked --no-deps

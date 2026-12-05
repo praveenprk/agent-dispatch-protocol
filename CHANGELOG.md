@@ -13,6 +13,7 @@ repository since its first commit. Newest first.
 
 ## Unreleased
 
+- Add tests in `scripts/ci/test` for the existing shortened Dependabot subject path and matching body package names.
 - Add ShellCheck and Ruff checks to CI; Rust formatting and Clippy checks were already enabled.
 
 ## Latest
