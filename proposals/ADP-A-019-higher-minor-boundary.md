@@ -77,3 +77,11 @@ implemented-minor boundary.
 6. **REGISTER:** resolve ADP-D-027 with this proposal and the application commit hash.
 
 ## Decision
+
+Awaiting the maintainer's decision (ADP-0 section 5.3). The applied
+change is recorded in the Anchor and Application sections above.
+
+## Question for the maintainer
+
+The higher-minor vectors and the implementation boundary are already corrected (#92, #93). May this proposal be recorded as ACCEPTED, so the repository's decision record matches what is applied?
+

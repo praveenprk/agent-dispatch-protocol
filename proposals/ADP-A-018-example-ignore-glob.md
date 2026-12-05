@@ -65,3 +65,11 @@ None.
    applying the proposal.
 
 ## Decision
+
+Awaiting the maintainer's decision (ADP-0 section 5.3). The applied
+change is recorded in the Anchor and Application sections above.
+
+## Question for the maintainer
+
+The tier 2 example's IGNORE glob no longer matches its own produced test file, and the correction is already applied (821a1d4). May this proposal be recorded as ACCEPTED, so the repository's decision record matches what is applied?
+
