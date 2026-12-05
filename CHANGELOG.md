@@ -83,6 +83,9 @@ dates on `main`.
 
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
+| 2026-12-05 | #95 | Defects, Test, Proposal | ADP-D-014 and ADP-D-027 resolved; the Rust tests pin the implemented-minor boundary for nested unknown fields; proposals record errata for both defects. | — |
+| 2026-12-05 | #94 | Docs, CI | Pin the shfmt install in CONTRIBUTING and test shortened Dependabot subjects with matching body package names. | — |
+| 2026-12-04 | #93 | Implementation | The Rust crate's implemented minor matches ADP-1 1.2.3. | — |
 | 2026-12-04 | #92 | Conformance | ADP-D-027 vectors use a minor version higher than every implemented minor. | — |
 | 2026-12-04 | — | Apply | ADP-A-017 applied: ADP-2 §6 says three pure functions (validate, validate_record, validate_binding). | ADP-2 2.2.2 |
 | 2026-12-03 | — | CI | Run ShellCheck and Ruff in CI; Rust formatting and Clippy checks were already enabled. | — |
