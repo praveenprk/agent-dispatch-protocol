@@ -83,6 +83,7 @@ dates on `main`.
 
 | Date | PR | Kind | Change | Versions |
 |------|----|------|--------|----------|
+| 2026-12-04 | #92 | Conformance | ADP-D-027 vectors use a minor version higher than every implemented minor. | — |
 | 2026-12-04 | — | Apply | ADP-A-017 applied: ADP-2 §6 says three pure functions (validate, validate_record, validate_binding). | ADP-2 2.2.2 |
 | 2026-12-03 | — | CI | Run ShellCheck and Ruff in CI; Rust formatting and Clippy checks were already enabled. | — |
 | 2026-12-02 | — | Apply | ADP-A-016: security considerations added to both specifications. | ADP-1 1.2.3, ADP-2 2.2.1 |
